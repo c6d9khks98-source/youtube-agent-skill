@@ -568,9 +568,12 @@ def finish_clip(args, raw, name, outdir, workdir, job):
     if err:
         log(f"CUT  {name} render failed: {err}")
         return
-    for old_raw in glob.glob(os.path.join(workdir, "*.mp4")):  # raw cuts are kept 2 days for re-renders
+    # raw cuts are kept 2 days for re-renders; posted ones (the poster sent a hook -> .hookdone)
+    # 8 days, so the weekly compilation (compile.py) can still use them
+    for old_raw in glob.glob(os.path.join(workdir, "*.mp4")):
         try:
-            if time.time() - os.path.getmtime(old_raw) > 2 * 86400:
+            keep = 8 if os.path.exists(old_raw + ".hookdone") else 2
+            if time.time() - os.path.getmtime(old_raw) > keep * 86400:
                 os.remove(old_raw)
         except OSError:
             pass

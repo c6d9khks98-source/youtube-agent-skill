@@ -56,6 +56,15 @@ live clips. It downloads 720p, which is still about 2-3 GB per hour of stream: u
 Every clip, live or VOD, gets a `kind` in `clips.jsonl` from its transcript: chase, crash, fight,
 heist, story or reaction. That shows which kinds of moments actually get views.
 
+## Weekly compilation (longform)
+
+`handoff.sh` also watches the Drive folder for `longform_<id>.list.txt` (written by the poster) and
+runs `compile.py`, which builds a 1920x1080 video from the raw 16:9 cuts: a title card + context
+line before each clip, the streamer's name in the corner, swear-masked captions. It writes
+`longform_<id>.mp4`, `longform_<id>.chapters.txt` (YouTube chapters) and `longform_<id>.thumb.jpg`
+back to the same folder. List format: see the top of `compile.py`. Raw cuts of posted clips (those
+that got a hook file) are kept 8 days instead of 2 so a whole week is still there.
+
 ## What counts as a spike
 
 Chat volume alone is easy to fake, so every 10-second bin gets a **score** instead of a count:

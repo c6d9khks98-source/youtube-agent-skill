@@ -58,5 +58,21 @@ while true; do
       echo "$(date +%H:%M:%S) hook re-render failed: ${ch}_$name (will retry; details in logs/$base.rerender.log)"
     fi
   done
+  # Compilation lists written by the poster: "longform_<id>.list.txt" -> compile.py builds
+  # longform_<id>.mp4 + .chapters.txt next to it. Runs in the background (takes minutes);
+  # a list newer than its last build means "build again".
+  for l in "$DEST"/longform_*.list.txt; do
+    [ -f "$l" ] || continue
+    id=$(basename "$l" .list.txt)
+    [ -e "logs/$id.building" ] && kill -0 "$(cat "logs/$id.building")" 2>/dev/null && continue
+    [ -e "logs/$id.built" ] && [ ! "$l" -nt "logs/$id.built" ] && continue
+    echo "$(date +%H:%M:%S) building compilation: $id"
+    ( if python3 compile.py "$l" "$DEST" > "logs/$id.compile.log" 2>&1; then
+        touch "logs/$id.built"; echo "$(date +%H:%M:%S) compilation ready: $id.mp4"
+      else
+        touch "logs/$id.built"; echo "$(date +%H:%M:%S) compilation failed: $id (details in logs/$id.compile.log; save the list again to retry)"
+      fi; rm -f "logs/$id.building" ) &
+    echo $! > "logs/$id.building"
+  done
   sleep 60
 done
