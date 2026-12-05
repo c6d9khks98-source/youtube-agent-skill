@@ -76,10 +76,12 @@ while true; do
     [ -e "logs/$id.building" ] && kill -0 "$(cat "logs/$id.building")" 2>/dev/null && continue
     [ -e "logs/$id.built" ] && [ ! "$l" -nt "logs/$id.built" ] && continue
     echo "$(date +%H:%M:%S) building compilation: $id"
+    echo "building since $(date) on $(hostname -s), $(git rev-parse --short HEAD)" > "$DEST/$id.status.txt"
     ( if python3 compile.py "$l" "$DEST" > "logs/$id.compile.log" 2>&1; then
         touch "logs/$id.built"; echo "$(date +%H:%M:%S) compilation ready: $id.mp4"
       else
         touch "logs/$id.built"; echo "$(date +%H:%M:%S) compilation failed: $id (details in logs/$id.compile.log; save the list again to retry)"
+        { echo "build failed $(date)"; tail -20 "logs/$id.compile.log"; } > "$DEST/$id.error.txt"
       fi; rm -f "logs/$id.building" ) &
     echo $! > "logs/$id.building"
   done
