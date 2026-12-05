@@ -58,6 +58,15 @@ while true; do
       echo "$(date +%H:%M:%S) hook re-render failed: ${ch}_$name (will retry; details in logs/$base.rerender.log)"
     fi
   done
+  # Keep files written by the poster: "<channel>_<clip>.keep.txt" = strong clip that did not fit the
+  # Shorts schedule; keep its raw cut 8 days for the weekly compilation.
+  for k in "$DEST"/*.keep.txt; do
+    [ -f "$k" ] || continue
+    base=$(basename "$k" .keep.txt)
+    name=$(printf '%s' "$base" | grep -oE '[0-9]{8}-[0-9]{6}_x[0-9.]+$') || continue
+    raw="clips/${base%_"$name"}/work/$name.mp4"
+    [ -f "$raw" ] && [ ! -e "$raw.keep" ] && touch "$raw.keep" && echo "$(date +%H:%M:%S) kept for the compilation: $base"
+  done
   # Compilation lists written by the poster: "longform_<id>.list.txt" -> compile.py builds
   # longform_<id>.mp4 + .chapters.txt next to it. Runs in the background (takes minutes);
   # a list newer than its last build means "build again".

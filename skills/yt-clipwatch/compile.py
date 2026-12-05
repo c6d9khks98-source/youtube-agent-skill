@@ -10,7 +10,8 @@ LIST_FILE (written by the scheduled poster into the Drive folder as longform_<id
     lacy_20261205-031500_x4.2 | Lacy Gets Robbed By His Own Crew | He trusted the wrong guy
     ...
 One clip per line, in order: <clip name as in Drive> | <chapter title> | <one short context line>.
-Each clip gets a ~3 s title card (chapter title + context), then the raw 16:9 cut with the
+The first 2 clips must be swear-free (by their captions); compile.py moves clean clips to the
+front if needed and refuses to build if there are not 2. Each clip gets a ~3 s title card (chapter title + context), then the raw 16:9 cut with the
 streamer's name in the corner and burned captions when a .srt exists.
 
 Writes OUT_DIR/longform_<id>.mp4 (via .part, so never half-written) and
@@ -26,10 +27,21 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from clipwatch import FONT_CANDIDATES, clean_srt, wrap  # noqa: E402
+from clipwatch import FONT_CANDIDATES, SLUR, SWEAR, clean_srt, wrap  # noqa: E402
 
 W, H, FPS = 1920, 1080, 30
 CARD_SECONDS, INTRO_SECONDS = 3.0, 4.0
+CLEAN_OPENERS = 2  # the first this-many clips (~the first minute) must have no swearing at all
+MASKED = re.compile(r"\w#+\w|\*{2,}")  # f#ck, sh#t, **** - already-masked swears in older .srt files
+
+
+def has_swearing(srt):
+    """True if the clip's captions show any swear or slur, written out or masked. No .srt = unknown
+    = not clean (could be anything)."""
+    if not srt:
+        return True
+    text = open(srt, encoding="utf-8", errors="replace").read()
+    return bool(SWEAR.search(text) or SLUR.search(text) or MASKED.search(text))
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
        "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
 
@@ -153,6 +165,15 @@ def main():
             continue
         srt = os.path.join(HERE, "clips", ch, "work", name + ".srt")
         items.append((raw, srt if os.path.exists(srt) else None, parts[1] or ch, parts[2], ch))
+    # no swearing at the start: move the first clean clips (in list order) to the front
+    clean = [it for it in items if not has_swearing(it[1])]
+    openers = clean[:CLEAN_OPENERS]
+    if len(openers) < min(CLEAN_OPENERS, len(items)):
+        sys.exit(f"only {len(openers)} clip(s) without swearing; need {CLEAN_OPENERS} to open the video, not building")
+    moved = [it[2] for it in items[:len(openers)] if it not in openers]
+    items = openers + [it for it in items if it not in openers]
+    if moved:
+        print("moved back (swearing, not allowed in the opening): " + "; ".join(moved))
     if len(items) < 3:
         sys.exit(f"only {len(items)} usable clips; YouTube chapters need 3+, not building")
     tmp = tempfile.mkdtemp(prefix="longform_")
