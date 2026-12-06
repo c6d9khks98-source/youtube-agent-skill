@@ -739,7 +739,10 @@ class Detector:
         hot = big and not quiet and t_end - self.last_spike >= a.cooldown
         if hot:
             self.last_spike = t_end
-        self.history.append(n)
+        # Empty bins (offline, chat reconnecting) are not "normal chat": counting them drags the median
+        # toward 0, and then ordinary chat after a reconnect reads as a spike and cuts weak clips.
+        if n > 0:
+            self.history.append(n)
         line = (f"score {n:6.1f}  ({len(msgs):4d} msgs, {counted:4d} counted, {uniq:3d} chatters)"
                 f"   baseline {base:6.1f}"
                 + ("   << SPIKE" if hot else "   (ignored: raid/gift flood)" if big and quiet else ""))
