@@ -18,6 +18,8 @@ CHANNELS=(
   "caseoh_ --min-msgs 60 --k 3 --name CASEOH"    # top Twitch-only GTA 6 audience at launch (Nov 26)
   "kaicenat --min-msgs 100 --k 3 --name KAI"     # huge chat: higher bar (Nov 26)
   "ohnepixel --min-msgs 40 --k 3 --name PIXEL"   # most-viewed GTA 6 Twitch clip (Nov 26)
+  "crystalst --min-msgs 30 --k 3 --name CRYSTAL"     # UK: #1 UK GTA V/VI Twitch streamer in Nov; fills the EU afternoon (Dec 6)
+  "angryginge13 --min-msgs 60 --k 3 --name GINGE"    # UK: big UK audience, top-5 UK GTA in Nov (Dec 6)
 )
 
 # Self-update: pull new versions of this folder; if anything changed, restart the clippers and
