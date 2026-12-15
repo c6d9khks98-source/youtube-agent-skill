@@ -280,298 +280,346 @@ function penState(t) { let st0 = 0, press = 0;
 // =====================================================================
 // TIMELINE (all times from the narration)
 // =====================================================================
-const T = {};
-T.hookEnd = en('And it spins') + 0.15;
-T.probA = st("Here's the problem"); T.write = st('But while you are writing'); T.lock = st('So the pen needs a lock'); T.grab = st('Not just any lock');
-T.straight = st('And it has to do all'); T.probEnd = en('No second button');
-T.parts = st('Take the top'); T.btn = st('First, the button'); T.cam = st('Second, a small'); T.barrel = st('And third'); T.slopes = st('Slopes, everywhere'); T.slopeDiag = st('A slope can turn'); T.partsEnd = en('A slope can turn');
-T.c1 = st("So let's press"); T.c1End = en('The harder the spring');
-T.c2 = st('Press again'); T.pattern = st('So the ribs inside'); T.step = st('Every click turns'); T.posn = st('Not with memory'); T.c2End = en('Where the cam is pointing');
-T.bril = st('Think about how much'); T.jotter = st('This style of click'); T.brilEnd = en('This style of click');
-T.pay = st('And once you know'); T.cab = st('Push-to-open'); T.card = st('Spring-loaded'); T.lockRel = st('Push once'); T.same = st('The shapes are different'); T.final = st('So the next time'); T.payEnd = en('So the next time');
-T.out = st('Next week'); T.end = en('Subscribe so') + 3.2;
-window.DURATION = Math.ceil(T.end * 10) / 10;
-
-// hook clicks
-click(st('Click, the tip') - 0.05, 1); click(st('Click, it goes') - 0.05, 0);
-click(wt("It's the exact", 'push') - 0.1, 1); click(wt("It's the exact", 'both') + 0.1, 0);
-click(wt('Same thumb', 'direction') - 0.1, 1); click(wt('Same thumb', 'distance') - 0.1, 0);
-click(wt('And yet the pen', 'two') - 0.05, 1); click(wt('And yet the pen', 'opposite') + 0.05, 0);
-// problem
-setS(T.probA - 0.5, 1); slide(wt('It wants to shove', 'back') - 0.2, 0, 1.0);
-slide(T.write + 0.4, 1, 1.0);
-setS(T.lock + 0.3, 0);
-const gFirst = wt('Not just any lock', 'first'), gSecond = wt('Not just any lock', 'second'), gThird = wt('Not just any lock', 'third');
-click(gFirst - 0.3, 1); click(gSecond - 0.3, 0); click(gThird - 0.3, 1);
-setS(T.straight - 0.4, 1); click(wt('And it has to do all', 'push') - 0.2, 0);
-// hero + final
-setS(T.jotter - 0.5, 0);
-setS(T.final - 1, 0); const finalClick = wt('So the next time', 'click'); click(finalClick, 1, 2.2);
-
-// mechanism keyframes: click one + click two (slow, narrated)
-const L = (p, w, n = 0) => wt(p, w, n);
-const MK = [
-  [T.c1, 0, RT + 40, 0],
-  [L('The ribs act like', 'slide'), 0, RT + 40, 0], [L('The ribs act like', 'down') + 0.3, 0, RT + 100, 0], [L('The ribs act like', 'turn') - 0.4, 0, RT + 40, 0],
-  [st('Now press') + 0.1, 0, RT + 40, 0], [st('Now press') + 0.9, 0, RT + 40, 1],
-  [L('The button pushes', 'bump'), 0, RT + 40, 1], [L('The button pushes', 'ribs') + 0.6, 0, B + 40, 1],
-  [L('And because the button', 'slides'), 0, B + 40, 1], [st('It turns.') + 0.9, 55, B + 70, 1],
-  [st('The spring pushes everything') + 0.1, 55, B + 70, 1], [en('The spring pushes everything'), 55, B - 5, 1],
-  [st('Instead, it hits'), 55, B - 5, 1], [L('Instead, it hits', 'stops') + 0.4, 119, B - 43, 0.4], [en('And the notch is'), 119, B - 43, 0],
-  [T.c2 + 0.1, 119, B - 43, 0], [T.c2 + 0.9, 119, B - 43, 1], [en('Same push as') + 0.2, 119, B + 40, 1],
-  [L('The cam drops', 'teeth'), 119, B + 40, 1], [en('The cam drops'), 175, B + 70, 1],
-  [st('Let go, and the bump'), 175, B + 70, 1], [en('Let go, and the bump'), 175, B - 26, 1],
-  [st('But this time'), 175, B - 26, 1], [en('But this time'), 210, B - 61, 0.6], [en('It leads into'), 240, B - 100, 0.3],
-  [st('The spring shoves'), 240, B - 100, 0.2], [st('The spring shoves') + 1.3, 240, RT + 40, 0],
-];
-const RP = cycleKF(240, T.step + 0.1, 6.6);
-const QK = cycleKF(480, T.same + 0.6, 6.9);
 function mechSfx(KF) { for (let i = 1; i < KF.length; i++) { const [t, u, y] = KF[i], pv = KF[i - 1];
   if (y === B + 40 && pv[2] !== B + 40) sfx(t, 'click', 0.6);
   if (y === B + 70 && pv[2] !== B + 70) sfx(t, 'click', 0.45);
   if (y === B - 43 && pv[2] !== B - 43) { sfx(t, 'click', 1.2); sfx(t, 'thump', 0.5); }
   if (y === RT + 40 && pv[2] === B - 100) { sfx(t, 'thump', 0.9); sfx(t, 'click', 0.8); } } }
-mechSfx(MK); mechSfx(RP); mechSfx(QK);
+// TIMELINE v3 (story rewrite). All times come from the narration.
+// worn rib (for "why pens die"): the notch is worn into one smooth slope
+const wornPoly = c => [[c + 20, RT], [c + 220, RT], [c + 220, B - 90], [c + 20, B]].reverse();
+const wornRib = new THREE.Mesh(bentExtrude(wornPoly(720), 0.32, RIN), new THREE.MeshStandardMaterial({ color: 0x9a5a6a, roughness: 0.5, metalness: 0.1, emissive: 0xff2a3a, emissiveIntensity: 0 }));
+mech.add(wornRib); wornRib.visible = false;
+const aWorn = anchor(840, B - 40, RIN - 0.05);
 
-// cabinet/card events
-const cabPush = wt('Push-to-open', 'push') + 0.2, cardIn = T.card + 0.2, cardRel = wt('Push once', 'again');
-sfx(cabPush + 0.25, 'click', 0.8); sfx(cabPush + 0.6, 'whoosh', 0.5);
-sfx(cardIn + 0.7, 'click', 1); sfx(cardRel + 0.2, 'click', 0.9);
-sfx(st('And it spins') + 0.05, 'whoosh', 0.6);
-[T.probA, T.parts, T.c1, T.bril, T.jotter, T.pay, T.same, T.out].forEach(x => sfx(x - 0.9, 'whoosh', 0.8));
-[T.lock, T.slopeDiag, T.pattern, T.posn, T.final].forEach(x => sfx(x - 0.3, 'whoosh', 0.45));
+const T = {};
+const SEC = i => TM.find(x => x.sec === i).start;
+T.open = 0; T.chal = SEC(1); T.trick = SEC(2); T.c1 = SEC(3); T.c2s = SEC(4); T.test = SEC(5); T.die = SEC(6); T.every = SEC(7); T.out = SEC(8);
+T.end = TM[TM.length - 1].end + 3.2;
+window.DURATION = Math.ceil(T.end * 10) / 10;
 
-// camera helper
+// ---------- pen events ----------
+click(st('Click, the tip') - 0.05, 1); click(st('Click, it goes') - 0.05, 0);
+click(wt('Every click is', 'push') - 0.1, 1); click(wt('Same thumb', 'thumb') - 0.1, 0); click(wt('Same thumb', 'direction') - 0.1, 1); click(wt('Same thumb', 'distance') - 0.1, 0);
+click(wt('And yet the pen', 'opposite') - 0.1, 1); click(wt('And yet the pen', 'each') - 0.05, 0);
+setS(T.chal - 0.6, 0); slide(wt('So when you click', 'hold') - 0.2, 1, 0.8);
+setS(st('So these are the rules') - 0.5, 0); click(st('One button') - 0.1, 1); click(st('One direction') - 0.1, 0); click(st('The same push every') - 0.1, 1);
+setS(st('Engineers solved') - 0.5, 0);
+setS(st('One of the most famous') - 0.5, 0); click(st('So yes') + 0.6, 1, 2.2);
+
+// ---------- mechanism keyframes ----------
+const L = (p, w, n = 0) => wt(p, w, n);
+const MK = [
+  [T.c1, 0, RT + 40, 0],
+  [L('The ribs act like', 'slide'), 0, RT + 40, 0], [L('The ribs act like', 'down') + 0.3, 0, RT + 100, 0], [L('The ribs act like', 'turn') - 0.4, 0, RT + 40, 0],
+  [st('Now press.') + 0.1, 0, RT + 40, 0], [st('Now press.') + 0.9, 0, RT + 40, 1],
+  [L('The button pushes the cam', 'until'), 0, RT + 40, 1], [L('The button pushes the cam', 'channel') + 0.4, 0, B + 40, 1],
+  [L('And because the slanted', 'slides'), 0, B + 40, 1], [st('It turns.') + 0.9, 55, B + 70, 1],
+  [st('The spring pushes everything') + 0.1, 55, B + 70, 1], [en('The spring pushes everything'), 55, B - 5, 1],
+  [st('It hits the slanted'), 55, B - 5, 1], [L('It hits the slanted', 'stops') + 0.4, 119, B - 43, 0.4], [en('A dead end'), 119, B - 43, 0],
+  [st('Press again') + 0.1, 119, B - 43, 0], [st('Press again') + 0.9, 119, B - 43, 1], [en('Same push as') + 0.2, 119, B + 40, 1],
+  [L('The cam drops', 'teeth'), 119, B + 40, 1], [en('The cam drops'), 175, B + 70, 1],
+  [st('Let go, and the bump'), 175, B + 70, 1], [en('Let go, and the bump'), 175, B - 26, 1],
+  [st('But this time'), 175, B - 26, 1], [en('But this time'), 210, B - 61, 0.6], [en('It leads into'), 240, B - 100, 0.3],
+  [st('The spring shoves'), 240, B - 100, 0.2], [st('The spring shoves') + 1.3, 240, RT + 40, 0],
+];
+const tEvery = st('Every click turns'), tMem = st("So that's the memory"), tAround = st('All the way around');
+const RP = cycleKF(240, tEvery + 0.1, 3.6);
+// the half-press test (starts where the replay ended: u=480, tip in)
+const tHalf = st('Take any click pen'), tFull = st('Now press all'), tClick = st('Click.');
+const TK = [
+  [T.test - 0.5, 480, RT + 40, 0],
+  [L('Take any click pen', 'slowly') - 0.2, 480, RT + 40, 0], [L('Take any click pen', 'slowly') + 0.5, 480, RT + 40, 1],
+  [L('Take any click pen', 'halfway') + 0.4, 480, B - 75, 1], [L('Take any click pen', 'let') , 480, B - 75, 1],
+  [en('Take any click pen') + 0.6, 480, RT + 40, 0],
+  [tFull + 0.1, 480, RT + 40, 0], [tFull + 0.8, 480, RT + 40, 1], [tClick - 0.1, 480, B + 40, 1], [tClick + 0.5, 535, B + 70, 1],
+  [tClick + 1.4, 535, B - 5, 1], [tClick + 2.4, 599, B - 43, 0.3], [tClick + 3.5, 599, B - 43, 0],
+];
+// a worn notch: the bump slides straight past it
+const tWear = st('If a notch');
+const WK = [
+  [T.die - 0.5, 720, RT + 40, 0], [tWear - 0.2, 720, RT + 40, 0], [tWear + 0.5, 720, RT + 40, 1], [tWear + 1.5, 720, B + 40, 1], [tWear + 2.3, 775, B + 70, 1],
+  [tWear + 3.0, 775, B + 1, 1], [L('If a notch', 'past') + 0.6, 935, B - 70, 0.4], [L('If a notch', 'next') + 0.3, 960, B - 100, 0.2], [L('If a notch', 'channel') + 0.9, 960, RT + 40, 0],
+];
+const QK = cycleKF(480, st('The shapes are different') - 0.2, 3.8);
+mechSfx(MK); mechSfx(RP); mechSfx(TK); mechSfx(WK); mechSfx(QK);
+
+// ---------- other sound events ----------
+const hookPush1 = st('Push, and the hook'), hookPush2 = st('Pushing again');
+sfx(hookPush1 + 0.9, 'click', 0.9); sfx(hookPush2 + 0.9, 'click', 0.9);
+const cabPush = wt('Push-to-open', 'push') + 0.2, cardIn = st('Spring-loaded') + 0.2, cardRel = wt('Push once', 'again');
+sfx(cabPush + 0.25, 'click', 0.8); sfx(cabPush + 0.6, 'whoosh', 0.5); sfx(cardIn + 0.7, 'click', 1); sfx(cardRel + 0.2, 'click', 0.9);
+sfx(st('Here it is') + 0.1, 'whoosh', 0.7);
+[T.chal, T.trick, T.c1, T.test, T.die, T.every, T.out].forEach(x => sfx(x - 0.9, 'whoosh', 0.8));
+[st('To do that'), st('By the end'), st('Easy, right'), st('So these are the rules'), st('When you push something'), tAround, tMem, st('So how do you unlock'), st('One of the most famous'), st('So yes')].forEach(x => sfx(x - 0.3, 'whoosh', 0.45));
+
 function look(px, py, pz, lx, ly, lz) { camera.position.set(px, py, pz); camera.lookAt(lx, ly, lz); }
-function smoothAng(KF, t, win = 8) { let s = 0, n = 0; for (let k = -8; k <= 8; k++) { s += ang(sample(KF, t + k * win / 8).u); n++; } return s / n; }
+function smoothAng(KF, t, win = 8) { let s = 0; for (let k = -8; k <= 8; k++) s += ang(sample(KF, t + k * win / 8).u); return s / 17; }
+const ON = (t, a, d = 0.3) => seg(t, a, a + d);
+const lst = (t, items) => `<div class=list>${items.filter(x => t >= x[0]).map(([a0, s]) => `<div style="opacity:${ON(t, a0)}"><i>✓</i>${s}</div>`).join('')}</div>`;
+
+// the hook-latch drawing for the challenge
+function hookDiagram(t) {
+  const a = ON(t, st('Easy, right') - 0.2, 0.4);
+  const p1 = hookPush1, p2 = hookPush2;
+  let dy = 0;
+  if (t >= p1) dy = lerp(0, 230, seg(t, p1 + 0.2, p1 + 0.8)) - lerp(0, 85, seg(t, p1 + 0.9, p1 + 1.3));
+  if (t >= p2) dy = 145 + lerp(0, 90, seg(t, p2 + 0.2, p2 + 0.8)) - lerp(0, 90, seg(t, p2 + 0.9, p2 + 1.3));
+  const hy = 330 + dy, top = 130 + dy;
+  const locked = t >= st('Locked.'), stuck = t >= hookPush2 + 1.3;
+  let s = `<div class=dim style="opacity:${0.85 * a}"></div><svg class=diag style="opacity:${a}">`;
+  s += `<rect x="1100" y="120" width="40" height="800" fill="#2c4a78" stroke="#6f95cc" stroke-width="4"/>`;
+  s += `<polygon points="1100,420 1030,500 1100,500" fill="#6f95cc"/>`; // catch: slanted top, flat bottom
+  s += `<text x="1160" y="480" font-family="JetBrains Mono" font-weight="700" font-size="34" fill="#afc0d6">CATCH</text>`;
+  // spring under the refill
+  let zz = ''; const sy0 = top + 640, sy1 = 960; for (let i = 0; i <= 10; i++) zz += `${i % 2 ? 880 : 960},${lerp(sy0, sy1, i / 10)} `;
+  s += `<polyline points="${zz}" fill="none" stroke="#e6ebf2" stroke-width="6"/>`;
+  s += `<rect x="860" y="${top}" width="120" height="640" rx="14" fill="#cfd6e0"/>`;
+  s += `<polygon points="980,${hy} 1060,${hy} 980,${hy + 70}" fill="#ff7a1a"/>`; // hook: flat top, slanted bottom
+  s += `<text x="560" y="${hy + 40}" font-family="JetBrains Mono" font-weight="700" font-size="34" fill="#ff7a1a" opacity="${ON(t, wt('Put a little hook', 'hook'))}">HOOK →</text>`;
+  if (t >= p1 && t < p1 + 1.3 || t >= p2 && t < p2 + 1.3) s += `<g><line x1="920" y1="${top - 150}" x2="920" y2="${top - 40}" stroke="#e6ebf2" stroke-width="10"/><polygon points="895,${top - 45} 945,${top - 45} 920,${top - 5}" fill="#e6ebf2"/><text x="960" y="${top - 90}" font-family="JetBrains Mono" font-weight="700" font-size="36" fill="#e6ebf2">PUSH</text></g>`;
+  s += `</svg>`;
+  if (locked && !stuck) s += `<div class=chips style="top:120px"><div class=chip>✓ LOCKED</div></div>`;
+  if (stuck && t < st('To let go')) s += `<div class=chips style="top:120px"><div class="chip x">✗ STILL LOCKED</div></div>`;
+  if (t >= st('To let go')) { const nx = t >= st('And a click pen has neither');
+    s += `<div class=chips style="top:120px"><div class="chip ${nx ? 'x' : 'b'}">${nx ? '<s>SECOND BUTTON</s>' : 'SECOND BUTTON?'}</div><div class="chip ${nx ? 'x' : 'b'}" style="opacity:${ON(t, wt('To let go', 'twist'))}">${nx ? '<s>TWIST</s>' : 'TWIST?'}</div></div>`; }
+  return s;
+}
+
+// generic enlarged-mechanism view
+function mechView(KF, t, o = {}) {
+  mech.visible = true; const q = sample(KF, t);
+  setMech(q.u, q.y, q.p, { allRibs: o.all, allLugs: o.all });
+  if (o.trail0 !== undefined) { setTrail(KF, o.trail0, t); if (trailMesh) trailMesh.visible = true; }
+  const a = smoothAng(KF, t, o.win || 8) + 0.1, d = o.d || 7.6;
+  look(Math.sin(a) * d, o.h || 1.2, Math.cos(a) * d, 0, 0.62, 0);
+  return q;
+}
 
 window.renderFrame = function (t) {
   let html = '';
   for (let i = 0; i < dustN; i++) { const [x, y, z] = dustSeed[i]; dustPos[i * 3] = x + Math.sin(t * 0.2 + i) * 0.3; dustPos[i * 3 + 1] = y + ((t * 0.08 + i * 0.37) % 1) * 0.6; dustPos[i * 3 + 2] = z; }
   dustGeo.attributes.position.needsUpdate = true;
-  // reset visibility
   pen.visible = mech.visible = cab.visible = dev.visible = paper.visible = false; grid.visible = true;
   pen.rotation.set(0, 0, 0); penArrow.visible = upArrow.visible = mechArrow.visible = pointer.visible = false;
   M.spring.emissiveIntensity = 0; plCrownMat.emissiveIntensity = 0; camCrownMat.emissiveIntensity = 0; ribs.forEach(r => r.material.emissiveIntensity = 0);
   markers.forEach(m => m.visible = false); pedestal.visible = false; shell.visible = shellEdge.visible = true; plunger.visible = true; refillM.visible = true;
-  if (trailMesh) trailMesh.visible = false;
-  mech.position.set(0, 0, 0); mech.rotation.set(0, 0, 0); mech.scale.setScalar(1);
+  wornRib.visible = false; if (trailMesh) trailMesh.visible = false;
   let fade = 0; const fin = (a, d = 0.6) => fade = Math.max(fade, 1 - seg(t, a, a + d)), fout = (b, d = 0.6) => fade = Math.max(fade, seg(t, b - d, b));
-
   const ps = penState(t);
   const penShot = (xray, explode = 0, spin = 0) => { pen.visible = true; poseP(ps.out, ps.press, explode, spin, xray); };
+  const upd = () => { scene.updateMatrixWorld(); camera.updateMatrixWorld(); };
 
-  if (t < T.hookEnd) {
-    // ---------------- 1. HOOK ----------------
-    const tB = st('But look closer'), tC = st('So how does a piece'), tD = st('The answer is');
+  if (t < T.chal - 0.5) {
+    // ================= 1. COLD OPEN =================
+    const tB = st("Here's what's strange"), tC = st('To do that'), tD = st('So where is'), tE = st('By the end');
     fin(0, 0.8);
     if (t < tB) { penShot(0); const k = seg(t, 0, tB); look(lerp(-2.5, 1.5, k), lerp(5.0, 2.6, k), lerp(21, 15.5, k), lerp(-0.5, 0, k), lerp(0.4, 0, k), 0);
-      html += hud(ps.out > 0.5, seg(t, 3.2, 3.6)); }
-    else if (t < tC) { penShot(0); const k = seg(t, tB, tC); look(lerp(9.5, 8.4, k), lerp(2.4, 1.6, k), lerp(7.5, 5.8, k), lerp(5.6, 6.0, k), 0, 0);
-      scene.updateMatrixWorld(); camera.updateMatrixWorld();
+      html += hud(ps.out > 0.5, ON(t, st('Click, the tip'))); }
+    else if (t < tC) { penShot(0); const k = seg(t, tB, tC); look(lerp(9.5, 8.4, k), lerp(2.4, 1.6, k), lerp(7.5, 5.8, k), lerp(5.6, 6.0, k), 0, 0); upd();
       html += hud(ps.out > 0.5, 1);
-      html += label(btnTop, 'SAME PUSH', -420, -230, seg(t, wt("It's the exact", 'same'), wt("It's the exact", 'same') + 0.3));
+      html += label(btnTop, 'SAME PUSH', -420, -230, ON(t, wt('Every click is', 'same')));
       if (t < st('And yet the pen')) html += chips(t, [[wt('Same thumb', 'thumb'), 'SAME THUMB'], [wt('Same thumb', 'direction'), 'SAME DIRECTION'], [wt('Same thumb', 'distance'), 'SAME DISTANCE']]);
-      else html += chips(t, [[wt('And yet the pen', 'two'), 'CLICK 1 → TIP OUT'], [wt('And yet the pen', 'opposite'), 'CLICK 2 → TIP IN', 'b']]);
+      else html += chips(t, [[wt('And yet the pen', 'opposite'), 'CLICK → TIP OUT'], [wt('And yet the pen', 'each'), 'SAME CLICK → TIP IN', 'b']]);
       fin(tB, 0.35); }
-    else if (t < tD) { penShot(seg(t, tC, tC + 1.4)); const k = seg(t, tC, tD); const a = lerp(-0.5, 0.45, k);
-      look(Math.sin(a) * 16 + 0.5, lerp(3.2, 2.2, k), Math.cos(a) * 13, 0.5, 0, 0);
-      html += tag('X-RAY VIEW');
-      html += chips(t, [[wt('So how does a piece', 'battery'), '<s>BATTERY</s>', 'x'], [wt('So how does a piece', 'chip'), '<s>CHIP</s>', 'x'], [wt('So how does a piece', 'memory'), '<s>MEMORY</s>', 'x']]);
-      fin(tC, 0.35); }
-    else { const sp = st('And it spins'); penShot(1, 0, seg(t, sp, sp + 1.2) * Math.PI * 0.66);
-      const k = seg(t, tD, sp + 0.5); look(lerp(9, 7.2, k), lerp(2.6, 1.3, k), lerp(9, 4.4, k), lerp(4.6, 5.7, k), 0, 0);
-      scene.updateMatrixWorld(); camera.updateMatrixWorld(); html += tag('X-RAY VIEW');
-      html += label(camBody, 'THIS PART', -380, -200, seg(t, wt('The answer is', 'tiny'), wt('The answer is', 'tiny') + 0.3));
+    else if (t < tD) { penShot(0); look(0.5, 1.5, 18, 0.5, 0, 0); html += '<div class=dim></div>' + big('IT HAS TO <b>REMEMBER</b>', ON(t, tC)) ;
+      html += big('<div style="margin-top:250px;font-size:48px;color:#afc0d6;font-family:JetBrains Mono;letter-spacing:4px">WHAT IT DID LAST TIME</div>', ON(t, wt('To do that', 'last'))); fin(tC, 0.3); }
+    else if (t < tE) { penShot(seg(t, tD, tD + 1.4)); const k = seg(t, tD, tE); const a = lerp(-0.5, 0.45, k);
+      look(Math.sin(a) * 16 + 0.5, lerp(3.2, 2.2, k), Math.cos(a) * 13, 0.5, 0, 0); html += tag('X-RAY VIEW');
+      M.spring.emissiveIntensity = 0.8 * ON(t, wt('Just a few pieces', 'spring'));
+      html += chips(t, [[st("There's no battery"), '<s>BATTERY</s>', 'x'], [st('No chip'), '<s>CHIP</s>', 'x'], [st('No electronics'), '<s>ELECTRONICS</s>', 'x']]);
+      if (t >= st('Just a few pieces')) html = html.replace(/<div class=chips>.*?<\/div><\/div>/s, '') + chips(t, [[st('Just a few pieces'), 'JUST PLASTIC + A SPRING']]);
       fin(tD, 0.35); }
-    fout(T.hookEnd, 0.5);
-  } else if (t < T.probEnd + 0.6) {
-    // ---------------- 2. THE PROBLEM ----------------
-    fin(T.hookEnd + 0.3, 0.6);
-    if (t < T.write) { penShot(1); const k = seg(t, T.probA - 1, T.write); look(lerp(-1.5, -3.2, k), lerp(1.6, 0.9, k), lerp(16, 11.5, k), lerp(-0.5, -2.2, k), 0, 0);
-      M.spring.emissiveIntensity = 0.9 * seg(t, wt('Inside, the refill', 'spring'), wt('Inside, the refill', 'spring') + 0.5);
-      penArrow.visible = t > wt('Inside, the refill', 'always') - 0.2; penArrow.position.set(-3.6 - 0.85 * ps.out, 0.9, 0); penArrow.scale.setScalar(1.2 + 0.15 * Math.sin(t * 6));
-      M.arrow.opacity = seg(t, wt('Inside, the refill', 'always') - 0.2, wt('Inside, the refill', 'always') + 0.2);
-      scene.updateMatrixWorld(); camera.updateMatrixWorld(); html += tag('X-RAY VIEW');
-      html += label(springMid, 'SPRING', -120, 170, seg(t, wt('Inside, the refill', 'spring'), wt('Inside, the refill', 'spring') + 0.3));
-      html += label(penArrow, 'ALWAYS PUSHING', 60, -200, M.arrow.opacity * (1 - seg(t, st('It wants to shove'), st('It wants to shove') + 0.3)));
-      html += label(tipAnchor, 'TIP PULLED INSIDE', -80, -210, seg(t, wt('It wants to shove', 'inside'), wt('It wants to shove', 'inside') + 0.3));
-      html += hud(ps.out > 0.5, 1);
-    } else if (t < T.lock) {
-      const k = seg(t, T.write, T.write + 1.6); penShot(1); pen.rotation.z = lerp(0, 1.1, k); grid.visible = k < 0.5; paper.visible = true;
-      const tipY = -7.3 * Math.sin(1.1), tipX = -7.3 * Math.cos(1.1); paper.position.set(tipX + 2, tipY - 0.05 - (1 - k) * 6, -1);
-      M.paper.opacity = 1; const kc = seg(t, T.write, T.lock);
-      look(lerp(-3, 2.5, k) + kc * 0.6, lerp(1, -1.4, k), lerp(13, 14.5, k) - kc * 1.2, lerp(-2.5, -1.8, k), lerp(0, -3.6, k), 0);
-      M.spring.emissiveIntensity = 0.9;
-      penArrow.visible = true; penArrow.position.set(-3.6 - 0.85 * ps.out, 0.9, 0); M.arrow.opacity = 1; penArrow.scale.setScalar(1.2 + 0.15 * Math.sin(t * 6));
-      const tp = wt('But while you are writing', 'paper') - 1.4;
-      upArrow.visible = t > tp; upArrow.position.set(tipX - 0.9, tipY + 0.1, 0); upArrow.rotation.z = -0.47; upArrow.scale.setScalar(1.4);
-      scene.updateMatrixWorld(); camera.updateMatrixWorld(); html += tag('X-RAY VIEW');
-      html += label(tipAnchor, 'TIP MUST STAY OUT', -560, -40, seg(t, wt('But while you are writing', 'stay'), wt('But while you are writing', 'stay') + 0.3));
-      html += label(penArrow, 'SPRING PUSHING', 70, -150, seg(t, wt('But while you are writing', 'spring'), wt('But while you are writing', 'spring') + 0.3));
-      html += label(upArrow, 'PAPER PUSHING', -480, 60, seg(t, tp, tp + 0.3));
-      html += hud(ps.out > 0.5, 1); fin(T.write, 0.3);
-    } else if (t < T.grab) { penShot(0.6); look(0.5, 1.5, 18, 0.5, 0, 0); html += '<div class=dim></div>' + big('IT NEEDS A <b>LOCK</b>', seg(t, T.lock, T.lock + 0.3)); fin(T.lock, 0.3); }
-    else if (t < T.straight) { penShot(1); const k = seg(t, T.grab, T.straight); look(lerp(0.5, 1.5, k), lerp(2.4, 1.8, k), lerp(17, 14.5, k), 0.5, 0, 0);
-      M.spring.emissiveIntensity = 0.4; html += hud(ps.out > 0.5, 1); html += tag('X-RAY VIEW');
-      html += chips(t, [[gFirst, 'CLICK 1: GRAB'], [gSecond, 'CLICK 2: LET GO', 'b'], [gThird, 'CLICK 3: GRAB'], [wt('Not just any lock', 'forever'), '… FOREVER']]); fin(T.grab, 0.3); }
-    else { penShot(0); const k = seg(t, T.straight, T.probEnd); look(lerp(10.5, 9.5, k), lerp(3.4, 2.8, k), lerp(6, 5, k), 6.2, 0, 0);
-      scene.updateMatrixWorld(); camera.updateMatrixWorld(); html += hud(ps.out > 0.5, 1);
-      html += label(btnTop, 'STRAIGHT PUSH ONLY', -640, -240, seg(t, wt('And it has to do all', 'straight'), wt('And it has to do all', 'straight') + 0.3));
-      html += chips(t, [[st('No twisting'), '<s>TWISTING</s>', 'x'], [st('No second button'), '<s>SECOND BUTTON</s>', 'x']]); fin(T.straight, 0.3); }
-    fout(T.probEnd + 0.6, 0.6);
+    else { penShot(1); const a = 0.3 + (t - tE) * 0.03; look(Math.sin(a) * 15 + 1, 2.2, Math.cos(a) * 15, 1, 0, 0);
+      html += `<div class=dim style="opacity:${0.8 * ON(t, tE)}"></div>`;
+      html += `<div class=big style="opacity:${ON(t, tE)};justify-content:flex-start;padding-top:250px"><small style="margin:0 0 40px">BY THE END OF THIS VIDEO</small>
+        <div style="font-size:76px;opacity:${ON(t, wt('By the end', 'test'))}">① <b>THE HALF-PRESS TEST</b></div>
+        <div style="font-size:76px;margin-top:26px;opacity:${ON(t, wt("And you'll know why", 'stop'))}">② WHY CLICK PENS <b>DIE</b></div></div>`;
+      fin(tE, 0.3); }
+    fout(T.chal - 0.5, 0.5);
+  } else if (t < T.trick - 0.5) {
+    // ================= 2. THE CHALLENGE =================
+    fin(T.chal - 0.5, 0.6);
+    const tEasy = st('Easy, right'), tRules = st('So these are the rules'), tEng = st('Engineers solved');
+    if (t < tEasy) { penShot(1); const k = seg(t, T.chal - 0.5, tEasy); look(lerp(-1.5, -2.6, k), lerp(1.6, 1.1, k), lerp(16, 13, k), lerp(-0.5, -1.6, k), 0, 0); upd();
+      html += chips(t, [[T.chal + 0.3, 'PAUSE. HOW WOULD YOU DO IT?']]).replace('<div class=chips>', t > st('Inside the pen') ? '<div class=chips style="display:none">' : '<div class=chips>');
+      M.spring.emissiveIntensity = 0.9 * ON(t, wt('Inside the pen', 'spring'));
+      penArrow.visible = t > wt('Inside the pen', 'always') - 0.2; penArrow.position.set(-3.6 - 0.85 * ps.out, 0.9, 0); penArrow.scale.setScalar(1.2 + 0.15 * Math.sin(t * 6)); M.arrow.opacity = ON(t, wt('Inside the pen', 'always') - 0.2, 0.4);
+      html += tag('X-RAY VIEW') + hud(ps.out > 0.5, 1);
+      html += label(springMid, 'SPRING', -120, 170, ON(t, wt('Inside the pen', 'spring')));
+      html += label(penArrow, 'ALWAYS PUSHING THE TIP IN', 60, -200, M.arrow.opacity);
+      html += label(tipAnchor, 'HOLD IT OUT HERE', -80, 160, ON(t, wt('So when you click', 'hold'))); }
+    else if (t < tRules) { penShot(1); look(0.5, 1.5, 18, 0.5, 0, 0); html += hookDiagram(t); }
+    else if (t < tEng) { penShot(0); const k = seg(t, tRules, tEng); look(lerp(10.5, 9.8, k), lerp(3.4, 3.0, k), lerp(6, 5.2, k), 6.2, 0, 0); upd();
+      html += `<div class=dim style="opacity:${0.55 * ON(t, tRules)}"></div>` + `<div class=big style="justify-content:flex-start;align-items:flex-end;padding:90px 120px 0 0;font-size:40px;opacity:${ON(t, tRules)}"><small>THE RULES</small></div>`;
+      html += lst(t, [[st('One button'), 'One button'], [st('One direction'), 'One direction'], [st('The same push every'), 'The same push, every time'], [st('It has to grab'), 'Grab, let go, grab… forever'],
+        [wt('And it has to survive', 'survive'), 'Thousands of clicks'], [wt('And it has to survive', 'cheap'), 'Almost free to make']]);
+      fin(tRules, 0.35); }
+    else { const hi = st('Here it is'); penShot(1, 0, seg(t, hi, hi + 1.4) * Math.PI * 0.66);
+      const k = seg(t, tEng, hi + 0.6); look(lerp(9, 7.2, k), lerp(2.6, 1.3, k), lerp(9, 4.4, k), lerp(4.6, 5.7, k), 0, 0); upd(); html += tag('X-RAY VIEW');
+      html += label(camBody, 'THE CAM', -380, -200, ON(t, hi + 0.2)); fin(tEng, 0.35); }
+    fout(T.trick - 0.5, 0.5);
   } else if (t < T.c1 - 0.5) {
-    // ---------------- 3. MEET THE PARTS ----------------
-    fin(T.probEnd + 0.6, 0.6);
-    if (t < T.btn) { const k = seg(t, T.parts, T.btn); penShot(1, seg(t, T.parts + 1.5, T.parts + 3.5), seg(t, T.parts + 2, T.btn) * 1.2);
-      look(lerp(3, 8.2, k), lerp(2.6, 2.0, k), lerp(12, 6.5, k), lerp(3, 7.2, k), lerp(0, -0.3, k), 0); html += tag('X-RAY VIEW');
-      scene.updateMatrixWorld(); camera.updateMatrixWorld();
-      html += chips(t, [[wt('Take the top', 'three'), '3 PARTS DO THE CLEVER WORK']]); fout(T.btn, 0.35); }
+    // ================= 3. THE TRICK =================
+    fin(T.trick - 0.5, 0.6);
+    const tBtn = st('The button, with a row'), tCam = st('A small part right under'), tBar = st('And inside the barrel'), tSl = st('Slopes, everywhere'), tDiag = st('When you push something');
+    if (t < tBtn) { const k = seg(t, T.trick, tBtn); penShot(1, seg(t, T.trick + 0.8, T.trick + 2.6), seg(t, T.trick + 1, tBtn) * 1.2);
+      look(lerp(3, 8.2, k), lerp(2.6, 2.0, k), lerp(12, 6.5, k), lerp(3, 7.2, k), lerp(0, -0.3, k), 0); html += tag('X-RAY VIEW'); upd();
+      html += chips(t, [[wt('Take the top', 'three'), '3 PIECES']]); fout(tBtn, 0.35); }
     else {
-      mech.visible = true; fin(T.btn, 0.35);
-      const exU = (t - T.btn) * 8; // cam turns slowly while on show
-      setMech(exU, B + 260, 0, { plDy: 2.2 - 1.0 * seg(t, T.slopes, T.slopes + 1.0), ribOp: lerp(0.18, 1, seg(t, T.barrel, T.barrel + 0.8)), allLugs: true });
-      refillM.visible = false; shell.visible = shellEdge.visible = t > T.barrel;
-      html += tag('ENLARGED');
-      let cp, cl;
-      const plY = plunger.position.y;
-      if (t < T.cam) { const k = seg(t, T.btn, T.cam); cp = [Math.sin(0.5) * lerp(10, 8.8, k), plY + 0.6, Math.cos(0.5) * lerp(10, 8.8, k)]; cl = [0, plY + 0.9, 0];
-        plCrownMat.emissiveIntensity = 0.8 * seg(t, wt('Look at its bottom', 'bottom'), wt('Look at its bottom', 'bottom') + 0.5); }
-      else if (t < T.barrel) { const k = seg(t, T.cam, T.cam + 1.5); const a = lerp(0.5, -0.2, seg(t, T.cam, T.barrel)); const cy = mcam.position.y;
+      mech.visible = true; fin(tBtn, 0.35);
+      setMech((t - tBtn) * 8, B + 260, 0, { plDy: 2.2 - 1.0 * seg(t, tSl, tSl + 1.0), ribOp: lerp(0.18, 1, seg(t, tBar, tBar + 0.8)), allLugs: true });
+      refillM.visible = false; shell.visible = shellEdge.visible = t > tBar; html += tag('ENLARGED');
+      let cp, cl; const plY = plunger.position.y;
+      if (t < tCam) { const k = seg(t, tBtn, tCam); cp = [Math.sin(0.5) * lerp(10, 8.8, k), plY + 0.6, Math.cos(0.5) * lerp(10, 8.8, k)]; cl = [0, plY + 0.9, 0];
+        plCrownMat.emissiveIntensity = 0.8 * ON(t, wt('The button, with a row', 'slanted'), 0.5); }
+      else if (t < tBar) { const k = seg(t, tCam, tCam + 1.5); const a = lerp(0.5, -0.2, seg(t, tCam, tBar)); const cy = mcam.position.y;
         cp = [Math.sin(a) * 7.5, lerp(plY - 0.3, cy + 1.6, k), Math.cos(a) * 7.5]; cl = [0, lerp(plY + 0.6, cy - 0.2, k), 0];
-        camCrownMat.emissiveIntensity = 0.8 * seg(t, wt('It has slanted teeth', 'slanted'), wt('It has slanted teeth', 'slanted') + 0.5); }
-      else if (t < T.slopeDiag) { const k = seg(t, T.barrel, T.barrel + 2.0); const a = lerp(-0.2, 0.35, seg(t, T.barrel, T.slopeDiag));
+        camCrownMat.emissiveIntensity = 0.8 * ON(t, wt('A small part right under', 'slanted'), 0.5); }
+      else { const k = seg(t, tBar, tBar + 2.0); const a = lerp(-0.2, 0.35, seg(t, tBar, tDiag));
         const d = lerp(7.5, 11, k); cp = [Math.sin(a) * d, lerp(mcam.position.y + 1.6, 2.2, k), Math.cos(a) * d]; cl = [0, lerp(mcam.position.y - 0.2, 0.6, k), 0];
-        const pulse = t > T.slopes ? 0.6 + 0.4 * Math.sin((t - T.slopes) * 6) : 0;
-        if (t > T.slopes) { plCrownMat.emissiveIntensity = pulse; camCrownMat.emissiveIntensity = pulse; }
-        ribs.forEach(r => r.material.emissiveIntensity = t > T.slopes ? pulse * 0.7 : 0.18 * seg(t, wt('And third', 'barrel'), wt('And third', 'barrel') + 0.5) * (1 - seg(t, T.slopes - 2, T.slopes - 1))); }
-      else { const a = 0.35; cp = [Math.sin(a) * 11, 2.2, Math.cos(a) * 11]; cl = [0, 0.6, 0]; }
-      look(...cp, ...cl); scene.updateMatrixWorld(); camera.updateMatrixWorld();
-      if (t < T.cam) { html += label(plTopA, 'BUTTON (PLUNGER)', 120, -120, seg(t, T.btn + 0.4, T.btn + 0.7));
-        html += label(plToothA, 'SLANTED TEETH', 180, 90, seg(t, wt("It's a row", 'slanted'), wt("It's a row", 'slanted') + 0.3)); }
-      else if (t < T.barrel) { html += label(mcBody, 'CAM', -520, -60, seg(t, st('This is the cam'), st('This is the cam') + 0.3));
-        html += label(camToothA, 'SLANTED TEETH', 160, -170, seg(t, wt('It has slanted teeth', 'slanted'), wt('It has slanted teeth', 'slanted') + 0.3));
-        html += label(lugs[0], 'BUMPS', 200, 80, seg(t, wt('It has slanted teeth', 'bumps'), wt('It has slanted teeth', 'bumps') + 0.3)); }
-      else if (t < T.slopes) { html += label(aRib, 'RIBS', -420, -120, seg(t, wt('Inside the top', 'ribs'), wt('Inside the top', 'ribs') + 0.3));
-        html += label(aSlope, 'ANGLED ENDS', 220, 90, seg(t, wt('Inside the top', 'angle'), wt('Inside the top', 'angle') + 0.3)); }
-      else if (t < T.slopeDiag) html += chips(t, [[T.slopes, 'SLOPES, EVERYWHERE']]);
-      if (t >= T.slopeDiag - 0.3) { const p = seg(t, T.slopeDiag + 0.8, T.slopeDiag + 2.6), a = seg(t, T.slopeDiag - 0.3, T.slopeDiag);
-        const bx = 760 + p * 300, by = 520 + (bx - 600) * 0.5 - 4; // block slides down-right along the slope
-        html += `<div class=dim style="opacity:${a}"></div><svg class=diag style="opacity:${a}">
+        const pulse = t > tSl ? 0.6 + 0.4 * Math.sin((t - tSl) * 6) : 0;
+        if (t > tSl) { plCrownMat.emissiveIntensity = pulse; camCrownMat.emissiveIntensity = pulse; }
+        ribs.forEach(r => r.material.emissiveIntensity = t > tSl ? pulse * 0.7 : 0.18 * ON(t, wt('And inside the barrel', 'ribs'), 0.5)); }
+      look(...cp, ...cl); upd();
+      if (t < tCam) { html += label(plTopA, 'THE BUTTON', 120, -120, ON(t, tBtn + 0.3));
+        html += label(plToothA, 'SLANTED TEETH', 180, 90, ON(t, wt('The button, with a row', 'slanted'))); }
+      else if (t < tBar) { html += label(mcBody, 'THE CAM', -520, -60, ON(t, wt('A small part right under', 'cam')));
+        html += label(camToothA, 'SLANTED TEETH', 160, -170, ON(t, wt('A small part right under', 'slanted')));
+        html += label(lugs[0], 'BUMPS', 200, 80, ON(t, wt('A small part right under', 'bumps'))); }
+      else if (t < tSl) { html += label(aRib, 'RIBS', -420, -120, ON(t, wt('And inside the barrel', 'ribs')));
+        html += label(aSlope, 'ANGLED ENDS', 220, 90, ON(t, wt('And inside the barrel', 'angle'))); }
+      else if (t < tDiag) html += chips(t, [[tSl, 'SLOPES, EVERYWHERE'], [st("And that's the secret"), 'THE SECRET']]);
+      if (t >= tDiag - 0.3) { const tSide = st('It slides sideways'), tRound = st('And in a round pen'), tSpin = st('Your straight push');
+        const p = seg(t, tSide - 0.2, tSide + 1.6), a = ON(t, tDiag - 0.3);
+        const bx = 760 + p * 300, by = 520 + (bx - 600) * 0.5 - 4;
+        html += `<div class=dim style="opacity:${a}"></div><svg class=diag style="opacity:${a * (1 - ON(t, tRound - 0.2, 0.4))}">
           <polygon points="600,520 1320,880 600,880" fill="#2c4a78" stroke="#6f95cc" stroke-width="4"/>
           <g transform="translate(${bx},${by}) rotate(26.6)"><rect x="-90" y="-150" width="180" height="150" rx="10" fill="#ff7a1a"/></g>
-          <g opacity="${seg(t, T.slopeDiag, T.slopeDiag + 0.4)}"><line x1="${bx + 20}" y1="${by - 330}" x2="${bx + 20}" y2="${by - 200}" stroke="#e6ebf2" stroke-width="10"/><polygon points="${bx - 8},${by - 205} ${bx + 48},${by - 205} ${bx + 20},${by - 165}" fill="#e6ebf2"/>
+          <g opacity="${ON(t, wt('When you push something', 'straight'), 0.4)}"><line x1="${bx + 20}" y1="${by - 330}" x2="${bx + 20}" y2="${by - 200}" stroke="#e6ebf2" stroke-width="10"/><polygon points="${bx - 8},${by - 205} ${bx + 48},${by - 205} ${bx + 20},${by - 165}" fill="#e6ebf2"/>
           <text x="${bx + 70}" y="${by - 270}" font-family="JetBrains Mono" font-weight="700" font-size="40" fill="#e6ebf2">STRAIGHT PUSH</text></g>
-          <g opacity="${seg(t, T.slopeDiag + 1.6, T.slopeDiag + 2.0)}"><line x1="1150" y1="560" x2="1400" y2="560" stroke="#ff7a1a" stroke-width="10"/><polygon points="1395,535 1395,585 1440,560" fill="#ff7a1a"/>
-          <text x="1150" y="530" font-family="JetBrains Mono" font-weight="700" font-size="40" fill="#ff7a1a">SIDEWAYS = TURN</text></g></svg>`; }
+          <g opacity="${ON(t, tSide + 0.6, 0.4)}"><line x1="1150" y1="560" x2="1400" y2="560" stroke="#ff7a1a" stroke-width="10"/><polygon points="1395,535 1395,585 1440,560" fill="#ff7a1a"/>
+          <text x="1150" y="530" font-family="JetBrains Mono" font-weight="700" font-size="40" fill="#ff7a1a">SIDEWAYS</text></g></svg>`;
+        if (t >= tRound - 0.2) { const k = ON(t, tRound - 0.2, 0.4), r = (t - tRound) * 1.6;
+          html += `<svg class=diag style="opacity:${k}"><ellipse cx="960" cy="560" rx="330" ry="120" fill="none" stroke="#2c4a78" stroke-width="40"/>
+            <ellipse cx="960" cy="560" rx="330" ry="120" fill="none" stroke="#ff7a1a" stroke-width="12" stroke-dasharray="380 1400" stroke-dashoffset="${-r * 300}"/>
+            <rect x="${960 + 330 * Math.cos(r) - 40}" y="${560 + 120 * Math.sin(r) - 40}" width="80" height="80" rx="8" fill="#ff7a1a"/></svg>`;
+          html += big(`<div style="margin-top:560px;font-size:90px">PUSH → <b>SPIN</b></div>`, ON(t, tSpin)); }
+      }
     }
     fout(T.c1 - 0.5, 0.5);
-  } else if (t < T.bril - 0.5) {
-    // ---------------- 4 + 5. CLICK ONE / CLICK TWO ----------------
-    mech.visible = true; fin(T.c1 - 0.5, 0.6);
-    const inPattern = t >= T.pattern - 0.2 && t < T.step, inReplay = t >= T.step && t < T.posn, inPos = t >= T.posn;
+  } else if (t < T.test - 0.5) {
+    // ================= 4 + 5. CLICK ONE / CLICK TWO =================
+    fin(T.c1 - 0.5, 0.6);
+    const inPattern = t >= tAround - 0.2 && t < tEvery, inReplay = t >= tEvery && t < tMem, inPos = t >= tMem;
     let KF = MK; if (inReplay || inPos) KF = RP;
-    const q = sample(KF, t);
+    mech.visible = true; const q = sample(KF, t);
     setMech(q.u, q.y, q.p, { allRibs: inPattern || inPos, allLugs: inPattern || inPos });
-    const tip = tipOutAt(q.y) || (KF === MK && t > L('Instead, it hits', 'stops') && t < T.c2 + 1);
-    if (!inPattern && !inPos) { setTrail(KF, KF === MK ? L('The ribs act like', 'turn') : T.step, t); if (trailMesh) trailMesh.visible = true; }
+    const tip = tipOutAt(q.y) || (KF === MK && t > L('It hits the slanted', 'stops') && t < st('Press again') + 1);
+    if (!inPattern && !inPos) { setTrail(KF, KF === MK ? L('The ribs act like', 'turn') : tEvery, t); if (trailMesh) trailMesh.visible = true; }
     html += tag('INSIDE THE BARREL · ENLARGED');
     if (inPos) { plunger.visible = false; shell.visible = shellEdge.visible = false; }
-    if (inPattern) { const k = seg(t, T.pattern - 0.2, T.pattern + 1.5); const a = smoothAng(MK, T.pattern) + 0.1 + seg(t, T.pattern, T.step) * Math.PI * 0.9;
+    if (inPattern) { const k = seg(t, tAround - 0.2, tAround + 1.5); const a = smoothAng(MK, tAround) + 0.1 + seg(t, tAround, tEvery) * Math.PI * 0.9;
       const d = lerp(7.6, 9.5, k); look(Math.sin(a) * d, lerp(1.2, 5.8, k), Math.cos(a) * d, 0, lerp(0.62, 0.3, k), 0);
-      const ws = words(S('So the ribs inside')).filter(w => /^(notch|channel)/i.test(w.w));
-      markers.forEach(m => { const w = ws.findIndex(x => x.w.toLowerCase().startsWith(m.userData.kind === 'n' ? 'notch' : 'channel'));
-        const ta = ws.length ? ws[Math.min(ws.length - 1, m.userData.kind === 'n' ? 0 : 1)].a : T.pattern; m.visible = t > ta; m.material.opacity = seg(t, ta, ta + 0.3); });
-      html += chips(t, ws.map((w, i) => [w.a, w.w.replace(/[,.:]/g, '').toUpperCase(), /^channel/i.test(w.w) ? 'b' : '']));
-    } else if (inPos) { const k = seg(t, T.posn, T.posn + 1.6); const a = smoothAng(RP, t) + 0.1;
+      const ws = words(S('All the way around')).filter(w => /^(notch|channel)/i.test(w.w));
+      markers.forEach(m => { const ta = ws.length ? ws[m.userData.kind === 'n' ? 0 : 1].a : tAround; m.visible = t > ta; m.material.opacity = ON(t, ta); });
+      html += chips(t, ws.map(w => [w.a, w.w.replace(/[,.:]/g, '').toUpperCase(), /^channel/i.test(w.w) ? 'b' : '']));
+    } else if (inPos) { const k = seg(t, tMem, tMem + 1.6); const a = smoothAng(RP, t) + 0.1;
       look(lerp(Math.sin(a) * 7.6, 0.01, k), lerp(1.2, 8.5, k), lerp(Math.cos(a) * 7.6, 0.6, k), 0, 0.3, 0);
-      pointer.visible = t > T.posn + 1.0; const la = ang(q.u); pointer.position.set(0, mcam.position.y + 0.5, 0); pointer.rotation.set(Math.PI / 2, 0, 0); pointer.rotation.y = 0;
-      pointer.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(Math.sin(la), 0, Math.cos(la))); pointer.scale.setScalar(1.4); M.arrow.opacity = seg(t, T.posn + 1.0, T.posn + 1.4);
-      html += big('<div style="margin-top:620px;font-size:88px">POSITION = <b>MEMORY</b></div>', seg(t, st('Where the cam is pointing'), st('Where the cam is pointing') + 0.3));
+      pointer.visible = t > tMem + 1.0; const la = ang(q.u); pointer.position.set(0, mcam.position.y + 0.5, 0);
+      pointer.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(Math.sin(la), 0, Math.cos(la))); pointer.scale.setScalar(1.4); M.arrow.opacity = ON(t, tMem + 1.0, 0.4);
+      html += chips(t, [[st('Not a chip'), '<s>CHIP</s>', 'x'], [st('A position'), 'A POSITION']]);
+      html += big('<div style="margin-top:620px;font-size:88px">POSITION = <b>MEMORY</b></div>', ON(t, st('Where the cam is pointing')));
       html += hud(tipOutAt(q.y), 1);
     } else {
-      const a = smoothAng(KF, t, inReplay ? 3 : 8) + 0.1; const d = inReplay ? 8.4 : 7.6;
+      const a = smoothAng(KF, t, inReplay ? 3 : 8) + 0.1, d = inReplay ? 8.4 : 7.6;
       look(Math.sin(a) * d, inReplay ? 1.6 : 1.2, Math.cos(a) * d, 0, 0.62, 0);
       html += hud(tip, 1);
-      if (inReplay) html += chips(t, [[T.step + 0.3, 'CLICK 3: LOCK'], [T.step + 0.3 + 3.8 * 6.6 / 6.9, 'CLICK 4: RELEASE', 'b']]);
+      if (inReplay) html += chips(t, [[tEvery + 0.2, 'CLICK: LOCK'], [tEvery + 0.2 + 3.8 * 3.6 / 6.9, 'CLICK: RELEASE', 'b']]);
     }
-    scene.updateMatrixWorld(); camera.updateMatrixWorld();
+    upd();
     if (!inPattern && !inPos && !inReplay) {
       const lb = (o, txt, dx, dy, a0, a1) => { if (t > a0 && t < a1) html += label(o, txt, dx, dy, seg(t, a0, a0 + 0.3) - seg(t, a1 - 0.3, a1)); };
-      lb(lugs[0], 'CAM BUMP', -440, 90, L("So let's press", 'bumps'), st('Now press') + 0.6);
-      lb(aChan, 'CHANNEL', 230, -170, L('At rest, the bump', 'channel'), st('Now press') + 0.6);
-      lb(aRib, 'RIB', -360, -150, L('At rest, the bump', 'ribs'), st('Now press') + 0.6);
-      lb(aNotch, 'NOTCH', 240, -60, L('Instead, it hits', 'notch'), st("That's the lock") + 0.2);
-      lb(aNotch, 'DEAD END', 240, -60, st('And the notch is') + 1.0, st("That's the lock"));
+      lb(lugs[0], 'CAM BUMP', -440, 90, L("Let's follow", 'bumps'), st('Now press.') + 0.6);
+      lb(aChan, 'CHANNEL', 230, -170, L('At rest', 'channel'), st('Now press.') + 0.6);
+      lb(aRib, 'RIB', -360, -150, L('At rest', 'ribs'), st('Now press.') + 0.6);
+      lb(aNotch, 'NOTCH', 240, -60, L('It hits the slanted', 'notch'), st('A dead end'));
+      lb(aNotch, 'DEAD END', 240, -60, st('A dead end'), st("That's the lock"));
       lb(lugs[0], 'TURNS A FEW DEGREES', -560, 110, st('It turns.'), en('Just a few degrees') + 0.4);
-      if (t > st("That's the lock") && t < T.c1End + 0.5) html += chips(t, [[st("That's the lock"), 'LOCKED']]);
-      const sp = st("And here's the clever part");
-      if (t > sp && t < T.c1End + 0.6) { mechArrow.visible = true; const la = ang(q.u); mechArrow.position.set(LUG_R * Math.sin(la), mcam.position.y - 1.25, LUG_R * Math.cos(la));
-        mechArrow.rotation.set(0, 0, 0); mechArrow.scale.setScalar(1.1 + 0.12 * Math.sin(t * 7)); M.arrow.opacity = seg(t, sp, sp + 0.4) * (1 - seg(t, T.c1End, T.c1End + 0.5));
+      if (t > st("That's the lock") && t < st('So how do you unlock')) html += chips(t, [[st("That's the lock"), 'LOCKED']]);
+      const sp = st("And here's the clever part"), sp1 = en('The harder it pushes');
+      if (t > sp && t < sp1 + 0.6) { mechArrow.visible = true; const la = ang(q.u); mechArrow.position.set(LUG_R * Math.sin(la), mcam.position.y - 1.25, LUG_R * Math.cos(la));
+        mechArrow.rotation.set(0, 0, 0); mechArrow.scale.setScalar(1.1 + 0.12 * Math.sin(t * 7)); M.arrow.opacity = ON(t, sp, 0.4) * (1 - ON(t, sp1, 0.5));
         html += label(mechArrow, 'SPRING PUSHES IT INTO THE NOTCH', -820, -260, M.arrow.opacity); }
+      const un = st('So how do you unlock'), ex = st("You'd expect"), no = st("There isn't one");
+      if (t >= un && t < st('Press again')) { html += `<div class=dim style="opacity:${0.6 * ON(t, un)}"></div>`;
+        html += big('SO HOW DO YOU <b>UNLOCK</b> IT?', ON(t, un) * (1 - ON(t, ex - 0.2)));
+        if (t >= ex - 0.2) html += big(t < no ? 'A SECOND MECHANISM?' : '<s style="text-decoration-color:#ff4d5e;text-decoration-thickness:8px">A SECOND MECHANISM</s>', ON(t, ex - 0.2)); }
       lb(aChan, 'OPEN CHANNEL', 230, -170, st('It leads into'), en('The spring shoves') + 0.3);
     }
-    if (t >= T.pattern - 0.6 && t < T.pattern - 0.2) fade = Math.max(fade, seg(t, T.pattern - 0.6, T.pattern - 0.2));
-    if (t >= T.pattern - 0.2 && t < T.pattern + 0.2) fade = Math.max(fade, 1 - seg(t, T.pattern - 0.2, T.pattern + 0.2));
-    if (t >= T.step - 0.4 && t < T.step) fade = Math.max(fade, seg(t, T.step - 0.4, T.step));
-    if (t >= T.step && t < T.step + 0.4) fade = Math.max(fade, 1 - seg(t, T.step, T.step + 0.4));
-    fout(T.bril - 0.5, 0.6);
-  } else if (t < T.pay - 0.5) {
-    // ---------------- 6. WHY IT'S BRILLIANT ----------------
-    fin(T.bril - 0.5, 0.6);
-    if (t < T.jotter - 0.4) { mech.visible = true; pedestal.visible = true; shell.visible = shellEdge.visible = false; plunger.visible = false; refillM.visible = false;
-      setMech((t - T.bril) * 30, B + 120, 0, { allLugs: true, ribOp: 0 }); ribs.forEach(r => r.visible = false);
-      mcam.position.y = 0.05; camCrownMat.emissiveIntensity = 0.25;
-      const a = 0.6 + (t - T.bril) * 0.05; look(Math.sin(a) * 9 + 1.5, 3.4, Math.cos(a) * 9, 1.5, -0.2, 0);
-      const it = [[st('It turns a straight'), 'Push → turn'], [st('It locks against'), 'Locks against a spring'], [st('It unlocks'), 'Unlocks on the next press'], [st('And it makes the click'), 'Makes the click you hear']];
-      html += `<div class=list>${it.filter(x => t >= x[0]).map(([a0, s]) => `<div style="opacity:${seg(t, a0, a0 + 0.3)}"><i>✓</i>${s}</div>`).join('')}</div>`;
-      html += chips(t, [[wt('Several jobs', 'no'), 'NO ELECTRONICS'], [wt('Several jobs', 'plastic'), 'MOULDED PLASTIC']]);
-      fout(T.jotter - 0.4, 0.4); }
-    else { penShot(0); const k = seg(t, T.jotter - 0.4, T.pay); const a = lerp(-0.35, 0.3, k); look(Math.sin(a) * 15 + 3, lerp(3.4, 2.2, k), Math.cos(a) * 15, 3.2, -0.6, 0);
-      fin(T.jotter - 0.4, 0.4);
-      const a1 = wt('This style of click', 'Parker'), a2 = wt('This style of click', 'reportedly');
-      html += `<div class=stat style="opacity:${seg(t, a1 - 0.6, a1 - 0.2)}"><div class=y>1954</div><div class=n>PARKER JOTTER</div>
-        <div style="opacity:${seg(t, a2, a2 + 0.3)}"><div class=s>750,000,000+</div><div class=r>PENS SOLD (REPORTED)</div></div></div>`; }
-    fout(T.pay - 0.5, 0.6);
+    if (t >= tAround - 0.6 && t < tAround + 0.2) fade = Math.max(fade, t < tAround - 0.2 ? seg(t, tAround - 0.6, tAround - 0.2) : 1 - seg(t, tAround - 0.2, tAround + 0.2));
+    if (t >= tEvery - 0.4 && t < tEvery + 0.4) fade = Math.max(fade, t < tEvery ? seg(t, tEvery - 0.4, tEvery) : 1 - seg(t, tEvery, tEvery + 0.4));
+    fout(T.test - 0.5, 0.5);
+  } else if (t < T.die - 0.5) {
+    // ================= 6. THE HALF-PRESS TEST =================
+    fin(T.test - 0.5, 0.6);
+    const q = mechView(TK, t, { trail0: tFull, win: 3, d: 8.0, h: 1.4 }); upd();
+    html += tag('THE HALF-PRESS TEST') + hud(tipOutAt(q.y), 1);
+    // the bottom edge of the ribs as a dashed guide
+    if (t > L('Take any click pen', 'halfway') - 0.5 && t < tFull) html += label(lugs[0], 'HALF PRESS', -440, 100, ON(t, L('Take any click pen', 'halfway') - 0.5));
+    html += chips(t, [[st('Nothing happens'), 'NOTHING HAPPENS']].filter(x => t < tFull));
+    if (t >= st("That's because the bump") && t < tFull) html += label(lugs[0], 'STILL INSIDE ITS CHANNEL', 240, -230, ON(t, st("That's because the bump")));
+    if (t >= tFull) html += chips(t, [[tFull, 'FULL PRESS'], [tClick, 'CLICK!']]);
+    if (t >= st('That click is')) html += label(lugs[0], 'ESCAPES · TURNS · LOCKS', -600, -160, ON(t, st('That click is')));
+    fout(T.die - 0.5, 0.5);
+  } else if (t < T.every - 0.5) {
+    // ================= 7. WHY PENS DIE =================
+    fin(T.die - 0.5, 0.6);
+    const q = mechView(WK, t, { trail0: tWear - 0.2, win: 3, d: 8.0, h: 1.4 });
+    ribs.forEach(r => { if (r.userData.c === 840) r.visible = false; }); wornRib.visible = true;
+    wornRib.material.emissiveIntensity = 0.5 * ON(t, st('Everything depends'), 0.5) * (0.75 + 0.25 * Math.sin(t * 5)); upd();
+    html += tag('INSIDE THE BARREL · ENLARGED') + hud(tipOutAt(q.y), 1);
+    html += label(aWorn, 'WORN NOTCH', 260, -40, ON(t, wt('If a notch', 'wears')));
+    html += chips(t, [[st('Everything depends'), 'TINY SLOPES, EXACT SHAPES'], [st("The pen can't lock"), "✗ CAN'T LOCK", 'x']]);
+    fout(T.every - 0.5, 0.5);
   } else if (t < T.out - 0.5) {
-    // ---------------- 7. PAYOFF ----------------
-    fin(T.pay - 0.5, 0.6);
-    if (t < T.card - 0.3) { cab.visible = true; grid.visible = true; cab.position.set(0, -0.3, 0);
+    // ================= 8. EVERYWHERE + CALLBACK =================
+    fin(T.every - 0.5, 0.6);
+    const tCard = st('Spring-loaded'), tSame = st('The shapes are different'), tJot = st('One of the most famous'), tYes = st('So yes');
+    if (t < tCard - 0.3) { cab.visible = true; cab.position.set(0, -0.3, 0);
       const push = seg(t, cabPush, cabPush + 0.25) - seg(t, cabPush + 0.3, cabPush + 0.45);
       door.position.z = -0.07 * push; doorPivot.rotation.y = -1.45 * seg(t, cabPush + 0.5, cabPush + 1.3);
-      const k = seg(t, T.pay - 0.5, T.card); look(lerp(3.5, 5.2, k), lerp(1.6, 1.0, k), lerp(12, 8.6, k), 0.4, -0.2, 0);
-      scene.updateMatrixWorld(); camera.updateMatrixWorld();
-      html += label(cabLabelA, 'PUSH-TO-OPEN', 120, -200, seg(t, T.cab, T.cab + 0.3));
-      if (t < T.cab - 0.2) html += chips(t, [[T.pay + 0.3, 'ONCE YOU SEE IT…']]);
-      fout(T.card - 0.3, 0.3); }
-    else if (t < T.same - 0.3) { dev.visible = true; grid.visible = true; dev.position.set(0, -0.5, 0);
-      const inn = seg(t, cardIn, cardIn + 0.6), extra = seg(t, cardIn + 0.6, cardIn + 0.75) - seg(t, cardIn + 0.8, cardIn + 0.95) * 0.5;
-      const rel = seg(t, cardRel - 0.1, cardRel + 0.15) * 0.2, popd = seg(t, cardRel + 0.25, cardRel + 0.55);
+      const k = seg(t, T.every - 0.5, tCard); look(lerp(3.5, 5.2, k), lerp(1.6, 1.0, k), lerp(12, 8.6, k), 0.4, -0.2, 0); upd();
+      html += label(cabLabelA, 'PUSH-TO-OPEN', 120, -200, ON(t, st('Push-to-open')));
+      fout(tCard - 0.3, 0.3); }
+    else if (t < tSame - 0.3) { dev.visible = true; dev.position.set(0, -0.5, 0);
+      const inn = seg(t, cardIn, cardIn + 0.6);
       sd.position.set(0, 0, t < cardRel - 0.1 ? lerp(1.6, 0.25, inn) - 0.12 * (seg(t, cardIn + 0.6, cardIn + 0.7) - seg(t, cardIn + 0.75, cardIn + 0.9))
         : lerp(0.25 - 0.2 * seg(t, cardRel - 0.1, cardRel + 0.15), 1.15, seg(t, cardRel + 0.25, cardRel + 0.55)));
-      const k = seg(t, T.card - 0.3, T.same); look(lerp(2.5, 3.6, k), lerp(4.2, 3.4, k), lerp(7.5, 6.6, k), 0, -0.4, -0.3);
-      scene.updateMatrixWorld(); camera.updateMatrixWorld();
-      html += label(sdA, 'MEMORY CARD', 140, -200, seg(t, T.card, T.card + 0.3));
+      const k = seg(t, tCard - 0.3, tSame); look(lerp(2.5, 3.6, k), lerp(4.2, 3.4, k), lerp(7.5, 6.6, k), 0, -0.4, -0.3); upd();
+      html += label(sdA, 'MEMORY CARD', 140, -200, ON(t, tCard));
       html += chips(t, [[wt('Push once', 'lock') - 0.3, 'PUSH → LOCK'], [cardRel, 'PUSH → RELEASE', 'b']]);
-      fin(T.card - 0.3, 0.3); fout(T.same - 0.3, 0.3); }
-    else if (t < T.final - 0.3) { mech.visible = true; fin(T.same - 0.3, 0.3);
-      const q = sample(QK, t); setMech(q.u, q.y, q.p, {}); const a = smoothAng(QK, t, 3) + 0.1; look(Math.sin(a) * 8.4, 1.6, Math.cos(a) * 8.4, 0, 0.62, 0);
-      setTrail(QK, T.same + 0.6, t); if (trailMesh) trailMesh.visible = true; html += hud(tipOutAt(q.y), 1);
-      html += chips(t, [[wt('The shapes are different', 'slopes'), 'SLOPES'], [wt('The shapes are different', 'spring'), 'A SPRING'], [wt('The shapes are different', 'remembers'), 'MEMORY = POSITION']]);
-      fout(T.final - 0.3, 0.3); }
-    else { const sp = wt('So the next time', 'spun'); penShot(seg(t, T.final, T.final + 1.5), 0, seg(t, sp - 0.3, sp + 2.2) * Math.PI / 6);
-      const k = seg(t, T.final - 0.3, T.payEnd); look(lerp(1, 7.6, k), lerp(2.6, 1.4, k), lerp(16, 4.8, k), lerp(0, 5.6, k), 0, 0);
-      scene.updateMatrixWorld(); camera.updateMatrixWorld();
-      html += label(camBody, 'A FEW DEGREES', 70, -200, seg(t, sp, sp + 0.3));
-      fin(T.final - 0.3, 0.3); }
+      fin(tCard - 0.3, 0.3); fout(tSame - 0.3, 0.3); }
+    else if (t < tJot - 0.4) { const q = mechView(QK, t, { trail0: tSame - 0.2, win: 3, d: 8.4, h: 1.6 }); upd(); html += hud(tipOutAt(q.y), 1);
+      html += chips(t, [[wt('The shapes are different', 'idea'), 'SAME IDEA']]); fin(tSame - 0.3, 0.3); fout(tJot - 0.4, 0.4); }
+    else if (t < tYes - 0.3) { penShot(0); const k = seg(t, tJot - 0.4, tYes); const a = lerp(-0.35, 0.3, k); look(Math.sin(a) * 15 + 3, lerp(3.4, 2.2, k), Math.cos(a) * 15, 3.2, -0.6, 0);
+      fin(tJot - 0.4, 0.4);
+      const a1 = wt('One of the most famous', 'Jotter'), a2 = wt('One of the most famous', 'reportedly');
+      html += `<div class=stat style="opacity:${seg(t, a1 - 0.6, a1 - 0.2)}"><div class=y>1954</div><div class=n>PARKER JOTTER</div>
+        <div style="opacity:${ON(t, a2)}"><div class=s>750,000,000+</div><div class=r>PENS SOLD (REPORTED)</div></div></div>`;
+      fout(tYes - 0.3, 0.3); }
+    else { const sp = st('So yes') + 0.6; penShot(seg(t, tYes, tYes + 1.5), 0, seg(t, sp, sp + 2.2) * Math.PI / 6);
+      const k = seg(t, tYes - 0.3, T.out - 0.5); look(lerp(1, 7.6, k), lerp(2.6, 1.4, k), lerp(16, 4.8, k), lerp(0, 5.6, k), 0, 0); upd();
+      const tm = st("It's made of slopes");
+      html += `<div class=dim style="opacity:${0.5 * ON(t, tm)}"></div>` + big('MADE OF <b>SLOPES</b>', ON(t, tm));
+      fin(tYes - 0.3, 0.3); }
     fout(T.out - 0.5, 0.6);
   } else {
-    // ---------------- 8. OUTRO ----------------
-    mech.visible = true; pedestal.visible = true; shell.visible = shellEdge.visible = false; plunger.visible = false; refillM.visible = false; ribs.forEach(r => r.visible = false);
+    // ================= 9. OUTRO =================
+    mech.visible = true; pedestal.visible = true; shell.visible = shellEdge.visible = false; plunger.visible = false; refillM.visible = false;
     setMech((t - T.out) * 30, B + 120, 0, { allLugs: true, ribOp: 0 }); ribs.forEach(r => r.visible = false); mcam.position.y = 0.05;
     const a = 0.6 + (t - T.out) * 0.06; look(Math.sin(a) * 9, 3.4, Math.cos(a) * 9, 0, -0.2, 0);
-    const k = seg(t, T.out - 0.3, T.out + 0.4);
-    html += `<div class=endc style="opacity:${k}"><img src="icon.png"><div class=t>THE CLEVER <b>PART</b></div><div class=nx>NEXT WEEK</div><div class=q>Why your seatbelt locks the instant you brake</div><div class=sub>SUBSCRIBE</div></div>`;
+    html += `<div class=endc style="opacity:${seg(t, T.out - 0.3, T.out + 0.4)}"><img src="icon.png"><div class=t>THE CLEVER <b>PART</b></div><div class=nx>NEXT WEEK</div><div class=q>Why your seatbelt locks the instant you brake</div><div class=sub>SUBSCRIBE</div></div>`;
     fin(T.out - 0.5, 0.6); fout(T.end, 1.2);
   }
   if (t < T.out - 0.5 && !window.NOCAP) html += captionAt(t);

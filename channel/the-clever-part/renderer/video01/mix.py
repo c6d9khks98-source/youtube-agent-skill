@@ -1,7 +1,7 @@
 import numpy as np, json, wave, soundfile as sf
 def ma(x,w):
     c=np.cumsum(np.concatenate([[0],x])); y=(c[w:]-c[:-w])/w; p=(len(x)-len(y)); return np.concatenate([np.full(p//2,y[0]),y,np.full(p-p//2,y[-1])])
-SR=48000; D=321.3; N=int(SR*D); rng=np.random.default_rng(7)
+SR=48000; D=357.9; N=int(SR*D); rng=np.random.default_rng(7)
 v,vsr=sf.read('voice.wav'); v=np.interp(np.arange(int(len(v)*SR/vsr))/SR, np.arange(len(v))/vsr, v)
 v=v/np.max(np.abs(v))*0.9; voice=np.zeros(N); voice[:min(N,len(v))]=v[:N]
 fx=np.zeros(N)

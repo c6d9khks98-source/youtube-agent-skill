@@ -1,555 +1,730 @@
 [
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
-"text": "You've clicked a pen thousands of times.",
+"title": "1. Cold open",
+"text": "You've clicked a pen like this thousands of times.",
 "start": 0.6,
-"end": 3.162
+"end": 3.761
 },
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
+"title": "1. Cold open",
 "text": "Click, the tip comes out.",
-"start": 3.482,
-"end": 5.08
+"start": 4.081,
+"end": 5.679
 },
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
+"title": "1. Cold open",
 "text": "Click, it goes back in.",
-"start": 5.4,
-"end": 7.043
+"start": 5.999,
+"end": 7.641
 },
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
-"text": "But look closer at what you're actually doing.",
-"start": 7.363,
-"end": 10.242
+"title": "1. Cold open",
+"text": "Here's what's strange about that.",
+"start": 7.961,
+"end": 9.891
 },
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
-"text": "It's the exact same push, both times.",
-"start": 10.562,
-"end": 13.302
+"title": "1. Cold open",
+"text": "Every click is the exact same push.",
+"start": 10.211,
+"end": 12.86
 },
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
+"title": "1. Cold open",
 "text": "Same thumb, same direction, same distance.",
-"start": 13.622,
-"end": 16.652
+"start": 13.18,
+"end": 16.21
 },
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
-"text": "And yet the pen does two completely opposite things.",
-"start": 16.972,
-"end": 20.36
+"title": "1. Cold open",
+"text": "And yet the pen does the opposite thing each time.",
+"start": 16.53,
+"end": 19.826
 },
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
-"text": "So how does a piece of plastic with no battery, no chip and no memory know which click is which?",
-"start": 20.68,
-"end": 26.89
+"title": "1. Cold open",
+"text": "To do that, it has to remember what it did last time.",
+"start": 20.146,
+"end": 23.769
 },
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
-"text": "The answer is a tiny part most people have never seen.",
-"start": 27.21,
-"end": 31.007
+"title": "1. Cold open",
+"text": "So where is the memory?",
+"start": 24.089,
+"end": 25.951
 },
 {
 "sec": 0,
-"title": "1. Hook (0:00\u20130:35)",
-"text": "And it spins.",
-"start": 31.327,
-"end": 32.452
+"title": "1. Cold open",
+"text": "There's no battery.",
+"start": 26.271,
+"end": 27.743
+},
+{
+"sec": 0,
+"title": "1. Cold open",
+"text": "No chip.",
+"start": 28.063,
+"end": 29.025
+},
+{
+"sec": 0,
+"title": "1. Cold open",
+"text": "No electronics at all.",
+"start": 29.345,
+"end": 31.162
+},
+{
+"sec": 0,
+"title": "1. Cold open",
+"text": "Just a few pieces of plastic and a spring.",
+"start": 31.482,
+"end": 34.511
+},
+{
+"sec": 0,
+"title": "1. Cold open",
+"text": "By the end of this video, you'll be able to do a simple test with any click pen that proves exactly how it works.",
+"start": 34.831,
+"end": 41.905
+},
+{
+"sec": 0,
+"title": "1. Cold open",
+"text": "And you'll know why some click pens suddenly stop working.",
+"start": 42.225,
+"end": 45.903
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "Here's the problem the pen has to solve.",
-"start": 33.552,
-"end": 36.32
+"title": "2. The challenge",
+"text": "But before I show you the answer, try to solve it yourself.",
+"start": 47.003,
+"end": 50.628
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "Inside, the refill sits on a spring, and that spring is always pushing.",
-"start": 36.64,
-"end": 41.319
+"title": "2. The challenge",
+"text": "Inside the pen, the refill sits on a spring, and that spring is always pushing the tip back inside.",
+"start": 50.948,
+"end": 57.446
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "It wants to shove the refill back up, inside the pen, where the tip can't leak ink into your pocket.",
-"start": 41.639,
-"end": 47.814
+"title": "2. The challenge",
+"text": "So when you click, something has to catch the refill and hold it out against that spring.",
+"start": 57.766,
+"end": 63.133
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "That's great when you're done writing.",
-"start": 48.134,
-"end": 50.422
+"title": "2. The challenge",
+"text": "Easy, right?",
+"start": 63.453,
+"end": 64.546
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "But while you are writing, the tip has to stay out, even with the spring pushing against it the whole time, and even when you press down hard on the paper.",
-"start": 50.742,
-"end": 60.109
+"title": "2. The challenge",
+"text": "Put a little hook on it.",
+"start": 64.866,
+"end": 66.23
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "So the pen needs a lock.",
-"start": 60.429,
-"end": 62.263
+"title": "2. The challenge",
+"text": "Push, and the hook catches.",
+"start": 66.55,
+"end": 68.293
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "Not just any lock: one that grabs on the first click, lets go on the second, grabs again on the third, forever.",
-"start": 62.583,
-"end": 69.855
+"title": "2. The challenge",
+"text": "Locked.",
+"start": 68.613,
+"end": 69.266
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "And it has to do all of that with nothing but a straight push from your thumb.",
-"start": 70.175,
-"end": 74.488
+"title": "2. The challenge",
+"text": "But now try to unlock it.",
+"start": 69.586,
+"end": 71.449
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "No twisting.",
-"start": 74.808,
-"end": 75.993
+"title": "2. The challenge",
+"text": "Pushing again just pushes the hook deeper.",
+"start": 71.769,
+"end": 74.553
 },
 {
 "sec": 1,
-"title": "2. The problem (0:35\u20131:30)",
-"text": "No second button.",
-"start": 76.313,
-"end": 77.72
+"title": "2. The challenge",
+"text": "To let go, you'd need a second button, or a twist.",
+"start": 74.873,
+"end": 78.254
+},
+{
+"sec": 1,
+"title": "2. The challenge",
+"text": "And a click pen has neither.",
+"start": 78.574,
+"end": 80.632
+},
+{
+"sec": 1,
+"title": "2. The challenge",
+"text": "So these are the rules.",
+"start": 80.952,
+"end": 82.957
+},
+{
+"sec": 1,
+"title": "2. The challenge",
+"text": "One button.",
+"start": 83.277,
+"end": 84.339
+},
+{
+"sec": 1,
+"title": "2. The challenge",
+"text": "One direction.",
+"start": 84.659,
+"end": 85.934
+},
+{
+"sec": 1,
+"title": "2. The challenge",
+"text": "The same push every time.",
+"start": 86.254,
+"end": 88.444
+},
+{
+"sec": 1,
+"title": "2. The challenge",
+"text": "It has to grab, then let go, then grab again, forever.",
+"start": 88.764,
+"end": 92.669
+},
+{
+"sec": 1,
+"title": "2. The challenge",
+"text": "And it has to survive thousands of clicks while being cheap enough to give away for free.",
+"start": 92.989,
+"end": 98.19
+},
+{
+"sec": 1,
+"title": "2. The challenge",
+"text": "Engineers solved this with one tiny part.",
+"start": 98.51,
+"end": 101.709
+},
+{
+"sec": 1,
+"title": "2. The challenge",
+"text": "Here it is.",
+"start": 102.029,
+"end": 103.012
 },
 {
 "sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "Take the top of a click pen apart and there are only three parts doing the clever work.",
-"start": 78.82,
-"end": 84.136
+"title": "3. The trick",
+"text": "Take the top of the pen apart and you find three pieces.",
+"start": 104.112,
+"end": 107.8
 },
 {
 "sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "First, the button, or plunger.",
-"start": 84.456,
-"end": 86.64
+"title": "3. The trick",
+"text": "The button, with a row of slanted teeth on its bottom edge, like a saw.",
+"start": 108.12,
+"end": 112.548
 },
 {
 "sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "Look at its bottom edge.",
-"start": 86.96,
-"end": 88.62
+"title": "3. The trick",
+"text": "A small part right under it, called the cam, with slanted teeth on top and a few little bumps on its sides.",
+"start": 112.868,
+"end": 119.891
 },
 {
 "sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "It isn't flat.",
-"start": 88.94,
-"end": 90.152
+"title": "3. The trick",
+"text": "And inside the barrel, thin ribs along the wall, with their ends cut at an angle.",
+"start": 120.211,
+"end": 125.462
 },
 {
 "sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "It's a row of slanted teeth, like a saw.",
-"start": 90.472,
-"end": 93.36
-},
-{
-"sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "Second, a small separate piece sitting right under it.",
-"start": 93.68,
-"end": 97.056
-},
-{
-"sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "This is the cam.",
-"start": 97.376,
-"end": 98.818
-},
-{
-"sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "It has slanted teeth on top too, and a few little bumps on its sides.",
-"start": 99.138,
-"end": 103.529
-},
-{
-"sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "And third, the barrel itself.",
-"start": 103.849,
-"end": 105.795
-},
-{
-"sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "Inside the top of the barrel there are thin ribs running along the wall, and the ends of those ribs are cut at an angle as well.",
-"start": 106.115,
-"end": 114.302
-},
-{
-"sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
+"title": "3. The trick",
 "text": "Slopes, everywhere.",
-"start": 114.622,
-"end": 116.057
+"start": 125.782,
+"end": 127.218
 },
 {
 "sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "And that's the whole trick.",
-"start": 116.377,
-"end": 117.952
+"title": "3. The trick",
+"text": "And that's the secret.",
+"start": 127.538,
+"end": 128.939
 },
 {
 "sec": 2,
-"title": "3. Meet the parts (1:30\u20132:30)",
-"text": "A slope can turn a straight push into a turn.",
-"start": 118.272,
-"end": 121.143
+"title": "3. The trick",
+"text": "When you push something straight down onto a slope, it doesn't just go down.",
+"start": 129.259,
+"end": 133.568
+},
+{
+"sec": 2,
+"title": "3. The trick",
+"text": "It slides sideways.",
+"start": 133.888,
+"end": 135.478
+},
+{
+"sec": 2,
+"title": "3. The trick",
+"text": "And in a round pen, sliding sideways means turning.",
+"start": 135.798,
+"end": 139.255
+},
+{
+"sec": 2,
+"title": "3. The trick",
+"text": "Your straight push becomes a spin.",
+"start": 139.575,
+"end": 141.942
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
-"text": "So let's press the button and follow one of those bumps.",
-"start": 122.243,
-"end": 125.576
+"title": "4. Click one",
+"text": "Let's follow one of those bumps.",
+"start": 143.042,
+"end": 145.069
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
-"text": "At rest, the bump sits high up in a long channel between two ribs.",
-"start": 125.896,
-"end": 130.197
+"title": "4. Click one",
+"text": "At rest, it sits high up in a long channel between two ribs.",
+"start": 145.389,
+"end": 149.318
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
+"title": "4. Click one",
 "text": "The ribs act like rails: the cam can slide up and down, but it can't turn.",
-"start": 130.517,
-"end": 135.644
+"start": 149.638,
+"end": 154.765
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
+"title": "4. Click one",
 "text": "Now press.",
-"start": 135.964,
-"end": 136.954
+"start": 155.085,
+"end": 156.074
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
-"text": "The button pushes the cam down, and the bump slides down its channel until it drops out of the bottom, below the ribs.",
-"start": 137.274,
-"end": 144.735
+"title": "4. Click one",
+"text": "The button pushes the cam down, until the bump drops out of the bottom of its channel.",
+"start": 156.394,
+"end": 161.787
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
+"title": "4. Click one",
 "text": "For a moment, nothing is holding it straight.",
-"start": 145.055,
-"end": 147.825
+"start": 162.107,
+"end": 164.877
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
-"text": "And because the button's slanted teeth are pressing on the cam's slanted teeth, the cam slides sideways along the slope.",
-"start": 148.145,
-"end": 156.069
+"title": "4. Click one",
+"text": "And because the slanted teeth are pressing on each other, the cam slides sideways.",
+"start": 165.197,
+"end": 170.229
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
+"title": "4. Click one",
 "text": "It turns.",
-"start": 156.389,
-"end": 157.356
+"start": 170.549,
+"end": 171.515
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
+"title": "4. Click one",
 "text": "Just a few degrees.",
-"start": 157.676,
-"end": 159.175
+"start": 171.835,
+"end": 173.334
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
+"title": "4. Click one",
 "text": "Now let go.",
-"start": 159.495,
-"end": 160.678
+"start": 173.654,
+"end": 174.837
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
+"title": "4. Click one",
 "text": "The spring pushes everything back up.",
-"start": 160.998,
-"end": 163.584
+"start": 175.157,
+"end": 177.744
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
+"title": "4. Click one",
 "text": "But the cam has turned, so the bump no longer lines up with its channel.",
-"start": 163.904,
-"end": 168.25
+"start": 178.064,
+"end": 182.41
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
-"text": "Instead, it hits the slanted end of a rib, slides along it, and stops in a small notch.",
-"start": 168.57,
-"end": 174.495
+"title": "4. Click one",
+"text": "It hits the slanted end of a rib, slides along it, and stops in a small notch.",
+"start": 182.73,
+"end": 187.962
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
-"text": "And the notch is a dead end.",
-"start": 174.815,
-"end": 176.987
+"title": "4. Click one",
+"text": "A dead end.",
+"start": 188.282,
+"end": 189.463
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
-"text": "The bump can't go any higher, so the refill underneath it is stuck in the out position.",
-"start": 177.307,
-"end": 182.539
+"title": "4. Click one",
+"text": "The refill is stuck in the out position.",
+"start": 189.783,
+"end": 192.691
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
+"title": "4. Click one",
 "text": "That's the lock.",
-"start": 182.859,
-"end": 183.942
+"start": 193.011,
+"end": 194.094
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
-"text": "And here's the clever part: the spring is still pushing, but now it's pushing the bump into the notch.",
-"start": 184.262,
-"end": 190.331
+"title": "4. Click one",
+"text": "And here's the clever part: the spring that wants to pull the tip back in is now the very thing pressing the bump into the notch.",
+"start": 194.414,
+"end": 202.229
 },
 {
 "sec": 3,
-"title": "4. Click one (2:30\u20133:50)",
-"text": "The harder the spring pushes, the more firmly it stays locked.",
-"start": 190.651,
-"end": 194.407
+"title": "4. Click one",
+"text": "The harder it pushes, the tighter it locks.",
+"start": 202.549,
+"end": 205.345
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
+"title": "5. Click two",
+"text": "So how do you unlock it?",
+"start": 206.445,
+"end": 208.009
+},
+{
+"sec": 4,
+"title": "5. Click two",
+"text": "You'd expect a second mechanism.",
+"start": 208.329,
+"end": 210.7
+},
+{
+"sec": 4,
+"title": "5. Click two",
+"text": "There isn't one.",
+"start": 211.02,
+"end": 212.152
+},
+{
+"sec": 4,
+"title": "5. Click two",
 "text": "Press again.",
-"start": 195.507,
-"end": 196.555
+"start": 212.472,
+"end": 213.52
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
+"title": "5. Click two",
 "text": "Same push as before.",
-"start": 196.875,
-"end": 198.748
+"start": 213.84,
+"end": 215.713
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
+"title": "5. Click two",
 "text": "The cam drops below the ribs, and the slanted teeth turn it one more small step.",
-"start": 199.068,
-"end": 204.23
+"start": 216.033,
+"end": 221.196
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
+"title": "5. Click two",
 "text": "Let go, and the bump rises into the next slope.",
-"start": 204.55,
-"end": 207.808
+"start": 221.516,
+"end": 224.773
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
+"title": "5. Click two",
 "text": "But this time the slope doesn't lead to a notch.",
-"start": 208.128,
-"end": 211.126
+"start": 225.093,
+"end": 228.091
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
+"title": "5. Click two",
 "text": "It leads into a long open channel.",
-"start": 211.446,
-"end": 214.179
+"start": 228.411,
+"end": 231.144
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
+"title": "5. Click two",
 "text": "Nothing stops it now.",
-"start": 214.499,
-"end": 216.096
+"start": 231.464,
+"end": 233.061
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
+"title": "5. Click two",
 "text": "The spring shoves the cam and the refill all the way up, and the tip disappears.",
-"start": 216.416,
-"end": 221.675
+"start": 233.381,
+"end": 238.64
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
-"text": "So the ribs inside the barrel are laid out in a pattern: notch, channel, notch, channel, all the way around.",
-"start": 221.995,
-"end": 229.112
+"title": "5. Click two",
+"text": "All the way around the barrel, the ribs alternate: notch, channel, notch, channel.",
+"start": 238.96,
+"end": 244.192
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
-"text": "Every click turns the cam exactly one step to the next stop.",
-"start": 229.432,
-"end": 233.508
+"title": "5. Click two",
+"text": "Every click turns the cam one step to the next stop.",
+"start": 244.512,
+"end": 248.04
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
-"text": "And that's how the pen remembers which click is which.",
-"start": 233.828,
-"end": 236.969
+"title": "5. Click two",
+"text": "So that's the memory.",
+"start": 248.36,
+"end": 249.767
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
-"text": "Not with memory, but with position.",
-"start": 237.289,
-"end": 239.711
+"title": "5. Click two",
+"text": "Not a chip.",
+"start": 250.087,
+"end": 251.08
 },
 {
 "sec": 4,
-"title": "5. Click two (3:50\u20134:50)",
+"title": "5. Click two",
+"text": "A position.",
+"start": 251.4,
+"end": 252.436
+},
+{
+"sec": 4,
+"title": "5. Click two",
 "text": "Where the cam is pointing is the memory.",
-"start": 240.031,
-"end": 242.793
+"start": 252.756,
+"end": 255.518
 },
 {
 "sec": 5,
-"title": "6. Why it's brilliant (4:50\u20135:40)",
-"text": "Think about how much this one little part is doing.",
-"start": 243.893,
-"end": 247.19
+"title": "6. The test (promise 1)",
+"text": "Now, the test I promised.",
+"start": 256.618,
+"end": 258.557
 },
 {
 "sec": 5,
-"title": "6. Why it's brilliant (4:50\u20135:40)",
-"text": "It turns a straight push into rotation.",
-"start": 247.51,
-"end": 250.344
+"title": "6. The test (promise 1)",
+"text": "Take any click pen and press the button slowly, only halfway, then let go.",
+"start": 258.877,
+"end": 264.01
 },
 {
 "sec": 5,
-"title": "6. Why it's brilliant (4:50\u20135:40)",
-"text": "It locks against a spring that never stops pushing.",
-"start": 250.664,
-"end": 253.923
+"title": "6. The test (promise 1)",
+"text": "Nothing happens.",
+"start": 264.33,
+"end": 265.609
 },
 {
 "sec": 5,
-"title": "6. Why it's brilliant (4:50\u20135:40)",
-"text": "It unlocks on the very next press.",
-"start": 254.243,
-"end": 256.588
+"title": "6. The test (promise 1)",
+"text": "The tip stays exactly where it was.",
+"start": 265.929,
+"end": 268.403
 },
 {
 "sec": 5,
-"title": "6. Why it's brilliant (4:50\u20135:40)",
-"text": "And it makes the click you hear, which tells your thumb the job is done.",
-"start": 256.908,
-"end": 261.043
+"title": "6. The test (promise 1)",
+"text": "That's because the bump never got below the ribs.",
+"start": 268.723,
+"end": 271.881
 },
 {
 "sec": 5,
-"title": "6. Why it's brilliant (4:50\u20135:40)",
-"text": "Several jobs, no electronics, and it can be moulded out of plastic for almost nothing.",
-"start": 261.363,
-"end": 267.095
+"title": "6. The test (promise 1)",
+"text": "Still trapped in its channel, the cam couldn't turn, so the pen didn't change its mind.",
+"start": 272.201,
+"end": 277.681
 },
 {
 "sec": 5,
-"title": "6. Why it's brilliant (4:50\u20135:40)",
-"text": "This style of click mechanism became famous with the Parker Jotter in 1954, and that one pen line has reportedly sold more than 750 million units.",
-"start": 267.415,
-"end": 279.621
+"title": "6. The test (promise 1)",
+"text": "Now press all the way down.",
+"start": 278.001,
+"end": 280.059
+},
+{
+"sec": 5,
+"title": "6. The test (promise 1)",
+"text": "Click.",
+"start": 280.379,
+"end": 281.02
+},
+{
+"sec": 5,
+"title": "6. The test (promise 1)",
+"text": "That click is the cam escaping the ribs and snapping to its next position.",
+"start": 281.34,
+"end": 286.421
+},
+{
+"sec": 5,
+"title": "6. The test (promise 1)",
+"text": "Next time you click a pen, you'll know exactly what that sound is.",
+"start": 286.741,
+"end": 290.752
 },
 {
 "sec": 6,
-"title": "7. Payoff (5:40\u20136:20)",
-"text": "And once you know this trick, you start seeing it everywhere.",
-"start": 280.721,
-"end": 284.038
+"title": "7. Why pens die (promise 2)",
+"text": "And that's also one way click pens die.",
+"start": 291.852,
+"end": 294.689
 },
 {
 "sec": 6,
-"title": "7. Payoff (5:40\u20136:20)",
+"title": "7. Why pens die (promise 2)",
+"text": "Everything depends on those tiny slopes and notches keeping their exact shape.",
+"start": 295.009,
+"end": 300.279
+},
+{
+"sec": 6,
+"title": "7. Why pens die (promise 2)",
+"text": "If a notch wears down or cracks, the bump slides right past it, straight into the next channel.",
+"start": 300.599,
+"end": 306.675
+},
+{
+"sec": 6,
+"title": "7. Why pens die (promise 2)",
+"text": "The pen can't lock anymore, and the tip springs back in every time you try to write.",
+"start": 306.995,
+"end": 312.369
+},
+{
+"sec": 7,
+"title": "8. Everywhere, and the callback",
+"text": "Once you know this trick, you'll see it everywhere.",
+"start": 313.469,
+"end": 316.288
+},
+{
+"sec": 7,
+"title": "8. Everywhere, and the callback",
 "text": "Push-to-open kitchen cabinets.",
-"start": 284.358,
-"end": 286.517
+"start": 316.608,
+"end": 318.767
 },
 {
-"sec": 6,
-"title": "7. Payoff (5:40\u20136:20)",
+"sec": 7,
+"title": "8. Everywhere, and the callback",
 "text": "Spring-loaded memory-card slots.",
-"start": 286.837,
-"end": 289.168
+"start": 319.087,
+"end": 321.418
 },
 {
-"sec": 6,
-"title": "7. Payoff (5:40\u20136:20)",
+"sec": 7,
+"title": "8. Everywhere, and the callback",
 "text": "Push once to lock, push again to release.",
-"start": 289.488,
-"end": 292.232
-},
-{
-"sec": 6,
-"title": "7. Payoff (5:40\u20136:20)",
-"text": "The shapes are different, but the idea is the same: slopes, a spring, and a part that remembers by where it's pointing.",
-"start": 292.552,
-"end": 300.198
-},
-{
-"sec": 6,
-"title": "7. Payoff (5:40\u20136:20)",
-"text": "So the next time you click a pen, remember that a tiny piece of plastic just spun a few degrees to decide what happens next.",
-"start": 300.518,
-"end": 309.006
+"start": 321.738,
+"end": 324.481
 },
 {
 "sec": 7,
-"title": "8. Outro (6:20\u20136:35)",
+"title": "8. Everywhere, and the callback",
+"text": "The shapes are different, but the idea is the same.",
+"start": 324.801,
+"end": 328.104
+},
+{
+"sec": 7,
+"title": "8. Everywhere, and the callback",
+"text": "One of the most famous click pens, Parker's Jotter, came out in 1954, and it has reportedly sold more than 750 million.",
+"start": 328.424,
+"end": 338.48
+},
+{
+"sec": 7,
+"title": "8. Everywhere, and the callback",
+"text": "So yes, your pen has a memory.",
+"start": 338.8,
+"end": 341.357
+},
+{
+"sec": 7,
+"title": "8. Everywhere, and the callback",
+"text": "It's just not made of electronics.",
+"start": 341.677,
+"end": 343.971
+},
+{
+"sec": 7,
+"title": "8. Everywhere, and the callback",
+"text": "It's made of slopes.",
+"start": 344.291,
+"end": 345.617
+},
+{
+"sec": 8,
+"title": "9. Outro",
 "text": "Next week: why your seatbelt lets you lean forward slowly, but locks the instant you brake.",
-"start": 310.106,
-"end": 315.738
+"start": 346.717,
+"end": 352.348
 },
 {
-"sec": 7,
-"title": "8. Outro (6:20\u20136:35)",
+"sec": 8,
+"title": "9. Outro",
 "text": "Subscribe so you don't miss it.",
-"start": 316.058,
-"end": 318.073
+"start": 352.668,
+"end": 354.683
 }
 ]
