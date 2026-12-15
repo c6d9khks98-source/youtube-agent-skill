@@ -330,7 +330,7 @@ const tHalf = st('Take any click pen'), tFull = st('Now press all'), tClick = st
 const TK = [
   [T.test - 0.5, 480, RT + 40, 0],
   [L('Take any click pen', 'slowly') - 0.2, 480, RT + 40, 0], [L('Take any click pen', 'slowly') + 0.5, 480, RT + 40, 1],
-  [L('Take any click pen', 'halfway') + 0.4, 480, B - 75, 1], [L('Take any click pen', 'let') , 480, B - 75, 1],
+  [L('Take any click pen', 'little') + 0.4, 480, B - 150, 1], [L('Take any click pen', 'let') , 480, B - 150, 1],
   [en('Take any click pen') + 0.6, 480, RT + 40, 0],
   [tFull + 0.1, 480, RT + 40, 0], [tFull + 0.8, 480, RT + 40, 1], [tClick - 0.1, 480, B + 40, 1], [tClick + 0.5, 535, B + 70, 1],
   [tClick + 1.4, 535, B - 5, 1], [tClick + 2.4, 599, B - 43, 0.3], [tClick + 3.5, 599, B - 43, 0],
@@ -433,7 +433,7 @@ window.renderFrame = function (t) {
     else { penShot(1); const a = 0.3 + (t - tE) * 0.03; look(Math.sin(a) * 15 + 1, 2.2, Math.cos(a) * 15, 1, 0, 0);
       html += `<div class=dim style="opacity:${0.8 * ON(t, tE)}"></div>`;
       html += `<div class=big style="opacity:${ON(t, tE)};justify-content:flex-start;padding-top:250px"><small style="margin:0 0 40px">BY THE END OF THIS VIDEO</small>
-        <div style="font-size:76px;opacity:${ON(t, wt('By the end', 'test'))}">① <b>THE HALF-PRESS TEST</b></div>
+        <div style="font-size:76px;opacity:${ON(t, wt('By the end', 'test'))}">① <b>THE LIGHT-PRESS TEST</b></div>
         <div style="font-size:76px;margin-top:26px;opacity:${ON(t, wt("And you'll know why", 'stop'))}">② WHY CLICK PENS <b>DIE</b></div></div>`;
       fin(tE, 0.3); }
     fout(T.chal - 0.5, 0.5);
@@ -561,12 +561,12 @@ window.renderFrame = function (t) {
     if (t >= tEvery - 0.4 && t < tEvery + 0.4) fade = Math.max(fade, t < tEvery ? seg(t, tEvery - 0.4, tEvery) : 1 - seg(t, tEvery, tEvery + 0.4));
     fout(T.test - 0.5, 0.5);
   } else if (t < T.die - 0.5) {
-    // ================= 6. THE HALF-PRESS TEST =================
+    // ================= 6. THE LIGHT-PRESS TEST =================
     fin(T.test - 0.5, 0.6);
     const q = mechView(TK, t, { trail0: tFull, win: 3, d: 8.0, h: 1.4 }); upd();
-    html += tag('THE HALF-PRESS TEST') + hud(tipOutAt(q.y), 1);
+    html += tag('THE LIGHT-PRESS TEST') + hud(tipOutAt(q.y), 1);
     // the bottom edge of the ribs as a dashed guide
-    if (t > L('Take any click pen', 'halfway') - 0.5 && t < tFull) html += label(lugs[0], 'HALF PRESS', -440, 100, ON(t, L('Take any click pen', 'halfway') - 0.5));
+    if (t > L('Take any click pen', 'little') - 0.5 && t < tFull) html += label(lugs[0], 'LIGHT PRESS', -440, 100, ON(t, L('Take any click pen', 'little') - 0.5));
     html += chips(t, [[st('Nothing happens'), 'NOTHING HAPPENS']].filter(x => t < tFull));
     if (t >= st("That's because the bump") && t < tFull) html += label(lugs[0], 'STILL INSIDE ITS CHANNEL', 240, -230, ON(t, st("That's because the bump")));
     if (t >= tFull) html += chips(t, [[tFull, 'FULL PRESS'], [tClick, 'CLICK!']]);

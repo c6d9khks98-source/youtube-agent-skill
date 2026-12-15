@@ -21,7 +21,7 @@ Chapters:
 1:44 The trick: slopes
 2:23 Click one: the lock
 3:26 Click two: the release
-4:16 The half-press test
+4:16 The light-press test
 4:51 Why click pens die
 5:13 Once you see it, it's everywhere
 

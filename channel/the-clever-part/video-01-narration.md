@@ -41,9 +41,9 @@ Let's follow one of those bumps. At rest, it sits high up in a long channel betw
 So how do you unlock it? You'd expect a second mechanism. There isn't one. Press again. Same push as before. The cam drops below the ribs, and the slanted teeth turn it one more small step. Let go, and the bump rises into the next slope. But this time the slope doesn't lead to a notch. It leads into a long open channel. Nothing stops it now. The spring shoves the cam and the refill all the way up, and the tip disappears. All the way around the barrel, the ribs alternate: notch, channel, notch, channel. Every click turns the cam one step to the next stop. So that's the memory. Not a chip. A position. Where the cam is pointing is the memory.
 
 ### 6. The test (promise 1)
-*Cutaway: half press, the bump stays in its channel, nothing changes. Full press: click, it turns and locks.*
+*Cutaway: light press, the bump stays in its channel, nothing changes. Full press: click, it turns and locks.*
 
-Now, the test I promised. Take any click pen and press the button slowly, only halfway, then let go. Nothing happens. The tip stays exactly where it was. That's because the bump never got below the ribs. Still trapped in its channel, the cam couldn't turn, so the pen didn't change its mind. Now press all the way down. Click. That click is the cam escaping the ribs and snapping to its next position. Next time you click a pen, you'll know exactly what that sound is.
+Now, the test I promised. Take any click pen and press the button slowly, just a little way, then let go. Nothing happens. The tip goes right back to where it was. That's because the bump never got below the ribs. Still trapped in its channel, the cam couldn't turn, so the pen didn't change its mind. Now press all the way down. Click. That click is the cam escaping the ribs and snapping to its next position. Next time you click a pen, you'll know exactly what that sound is.
 
 ### 7. Why pens die (promise 2)
 *Cutaway with one rib worn smooth, highlighted red. The bump slides straight past the notch.*

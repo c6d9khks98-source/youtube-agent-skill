@@ -562,9 +562,9 @@
 {
 "sec": 5,
 "title": "6. The test (promise 1)",
-"text": "Take any click pen and press the button slowly, only halfway, then let go.",
+"text": "Take any click pen and press the button slowly, just a little way, then let go.",
 "start": 258.877,
-"end": 264.01
+"end": 264.135
 },
 {
 "sec": 5,
@@ -576,9 +576,9 @@
 {
 "sec": 5,
 "title": "6. The test (promise 1)",
-"text": "The tip stays exactly where it was.",
+"text": "The tip goes right back to where it was.",
 "start": 265.929,
-"end": 268.403
+"end": 268.494
 },
 {
 "sec": 5,
