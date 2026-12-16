@@ -1,7 +1,7 @@
 # Video 01: upload details
 
 **File:** `the-clever-part-01-click-pen-v2.mp4` (5:58, 1920×1080, 30 fps). v2 = story rewrite.
-**Thumbnail:** `video-01-thumbnail.png` ("IT SPINS.")
+**Thumbnail:** `video-01-thumbnail.png` ("THIS IS THE MEMORY", ring on the cam). Old "IT SPINS." version kept as `video-01-thumbnail-itspins.png`.
 **Voice:** George (free Kokoro voice, made on our machine, 0 credits)
 
 ## Title (pick one)
@@ -36,4 +36,4 @@ Next week: why your seatbelt lets you lean forward slowly, but locks the instant
 - Visibility: Private first. Watch it on your phone, then schedule.
 
 ## Status
-Scheduled in Metricool (post 470647501) for 2026-12-16 16:00 Europe/Vienna, public. File: the-clever-part-01-click-pen-v3.mp4 (light-press wording).
+Scheduled in Metricool (post 470650803, uuid 8869912587217161692) for 2026-12-16 16:00 Europe/Vienna, public. File: the-clever-part-01-click-pen-v3.mp4 (light-press wording).
