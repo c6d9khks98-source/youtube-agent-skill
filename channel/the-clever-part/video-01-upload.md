@@ -34,3 +34,6 @@ Next week: why your seatbelt lets you lean forward slowly, but locks the instant
 - Audience: Not made for kids
 - Altered or synthetic content: **No**. YouTube asks for this label on realistic content that could mislead (a real person saying something they didn't, real-looking events). An AI narrator over obvious 3D animation isn't that.
 - Visibility: Private first. Watch it on your phone, then schedule.
+
+## Status
+Scheduled in Metricool (post 470647501) for 2026-12-16 16:00 Europe/Vienna, public. File: the-clever-part-01-click-pen-v3.mp4 (light-press wording).
