@@ -1,6 +1,6 @@
 // The Clever Part, video 01 (click pen). Full timeline driven by narration timing (window.TIMING).
 // window.renderFrame(t) draws time t (seconds). window.SFX lists sound events for the audio mix.
-const W = 1920, H = 1080;
+const W = window.PW || 1920, H = window.PH || 1080;
 const ORANGE = 0xff7a1a, NAVY = 0x0d1524;
 const ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 const seg = (t, a, b) => ease((t - a) / (b - a));
@@ -27,6 +27,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setClearColor(NAVY);
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog(NAVY, 14, 40);
 const camera = new THREE.PerspectiveCamera(32, W / H, 0.05, 200);
+if (window.PZOOM) { camera.zoom = window.PZOOM; camera.updateProjectionMatrix(); }
 scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x0b1220, 0.55));
 const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(4, 8, 6); scene.add(key);
 const rim = new THREE.DirectionalLight(0x7fb2ff, 1.6); rim.position.set(-6, 3, -6); scene.add(rim);
@@ -246,7 +247,8 @@ dev.visible = false;
 // =====================================================================
 const ov = document.getElementById('ov');
 function label(obj, txt, dx, dy, a) { if (a <= 0.01) return ''; const v = new THREE.Vector3(); obj.getWorldPosition(v); v.project(camera);
-  const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, lx = x + dx, ly = y + dy;
+  const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H; let lx = x + dx, ly = y + dy;
+  if (window.PW) { lx = Math.max(24, Math.min(W - 24 - (txt.length * 21 + 50), x + dx * 0.5)); ly = Math.max(470, Math.min(H - 800, ly)); }
   return `<svg class=lead style="opacity:${a}"><line x1="${x}" y1="${y}" x2="${lx}" y2="${ly + 26}"/><circle cx="${x}" cy="${y}" r="6"/></svg>` +
     `<div class=lab style="left:${lx}px;top:${ly}px;opacity:${a}">${txt}</div>`; }
 const tag = txt => `<div class=tag>${txt}</div>`;
@@ -257,7 +259,7 @@ function chips(t, items) { const vis = items.filter(c => t >= c[0]); if (!vis.le
 function big(html, a) { return a <= 0 ? '' : `<div class=big style="opacity:${a}">${html}</div>`; }
 // captions: chunks of the current sentence with karaoke highlight
 const CHUNKS = []; TM.forEach(s => { const ws = words(s); let cur = [];
-  ws.forEach((w, i) => { cur.push(w); const brk = (cur.length >= 4 && /[,:;]$/.test(w.w)) || cur.length >= 8 || i === ws.length - 1;
+  ws.forEach((w, i) => { cur.push(w); const brk = (cur.length >= Math.min(4, (window.CAPW || 8) - 1) && /[,:;]$/.test(w.w)) || cur.length >= (window.CAPW || 8) || i === ws.length - 1;
     if (brk) { CHUNKS.push({ a: cur[0].a, b: cur[cur.length - 1].b, ws: cur }); cur = []; } }); });
 CHUNKS.forEach((c, i) => { const n = CHUNKS[i + 1]; c.hold = n && n.a - c.b < 0.5 ? n.a : c.b + 0.25; });
 function captionAt(t) { const c = CHUNKS.find(c => t >= c.a - 0.05 && t < c.hold); if (!c) return '';
