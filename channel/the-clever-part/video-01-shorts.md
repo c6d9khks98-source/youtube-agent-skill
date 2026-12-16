@@ -23,3 +23,6 @@ Schedule: one a day at 12:00 Vienna, via Metricool (YouTube type "short").
 5. One worn notch and the pen can't lock anymore. Full breakdown in the long video on the channel. #engineering #howitworks #shorts
 
 After the long video is live, add it as the "Related video" on each Short in YouTube Studio (Metricool can't set that).
+
+## Status
+All 5 scheduled in Metricool (brand 8220948), 12:00 Vienna, 17–21 Dec. Post ids: 470842434, 470851644, 470857271, 470857661, 470857965.

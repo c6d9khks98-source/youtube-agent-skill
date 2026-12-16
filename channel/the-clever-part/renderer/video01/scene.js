@@ -248,7 +248,7 @@ dev.visible = false;
 const ov = document.getElementById('ov');
 function label(obj, txt, dx, dy, a) { if (a <= 0.01) return ''; const v = new THREE.Vector3(); obj.getWorldPosition(v); v.project(camera);
   const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H; let lx = x + dx, ly = y + dy;
-  if (window.PW) { lx = Math.max(24, Math.min(W - 24 - (txt.length * 21 + 50), x + dx * 0.5)); ly = Math.max(470, Math.min(H - 800, ly)); }
+  if (window.PW) { lx = Math.max(24, Math.min(W - 24 - (txt.length * 21 + 50), x + dx * 0.5)); ly = Math.max(580, Math.min(H - 800, ly)); }
   return `<svg class=lead style="opacity:${a}"><line x1="${x}" y1="${y}" x2="${lx}" y2="${ly + 26}"/><circle cx="${x}" cy="${y}" r="6"/></svg>` +
     `<div class=lab style="left:${lx}px;top:${ly}px;opacity:${a}">${txt}</div>`; }
 const tag = txt => `<div class=tag>${txt}</div>`;
